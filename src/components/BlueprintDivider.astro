@@ -1,0 +1,54 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'SYS // SECTION' } = Astro.props;
+---
+
+<div class="bp-band" aria-hidden="true" data-bp-band>
+  <div class="wrap">
+    <div class="bp-band-inner">
+      <span class="bp-label mono">{label}</span>
+      <svg viewBox="0 0 1200 28" preserveAspectRatio="none" class="bp-svg">
+        <line x1="0" y1="14" x2="1200" y2="14" stroke="rgba(14,14,14,0.16)" stroke-width="1" />
+        <line
+          x1="0"
+          y1="14"
+          x2="1200"
+          y2="14"
+          stroke="#7F011F"
+          stroke-width="1.5"
+          stroke-dasharray="4 10"
+          class="bp-dash"
+        />
+        <g fill="#7F011F">
+          <rect x="0" y="10" width="8" height="8" rx="1" />
+          <circle cx="300" cy="14" r="3.5" fill="#F4F2EE" stroke="#7F011F" stroke-width="1.5" />
+          <path d="M600 6 L608 14 L600 22 L592 14 Z" />
+          <circle cx="900" cy="14" r="3.5" fill="#F4F2EE" stroke="#7F011F" stroke-width="1.5" />
+          <rect x="1192" y="10" width="8" height="8" rx="1" />
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .bp-band-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .bp-label {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    color: var(--mute);
+  }
+
+  .bp-svg {
+    flex: 1;
+    height: 28px;
+  }
+</style>

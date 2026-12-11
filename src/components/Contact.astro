@@ -1,0 +1,376 @@
+---
+import { SITE } from '../data/portfolio';
+import Icon from './Icon.astro';
+---
+
+<section id="contact" class="sec sec-line contact-sec">
+  <div class="wrap">
+    <div class="contact-shell">
+      <!-- Dark High-Contrast Closing Block with Animated Blueprint Wireframe SVG -->
+      <div class="contact-dark" data-reveal>
+        <svg class="contact-wire-svg" viewBox="0 0 560 440" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" data-wire-svg>
+          <g fill="none" stroke="rgba(245,235,208,0.12)" stroke-width="1">
+            <path d="M 40 360 L 180 360 L 240 290 L 380 290 L 440 220 L 540 220" class="wire-line" pathLength="1" />
+            <path d="M 60 390 L 210 390 L 270 320 L 410 320 L 470 250 L 540 250" class="wire-line" pathLength="1" />
+            <path d="M 80 420 L 240 420 L 300 350 L 440 350 L 500 280 L 540 280" class="wire-line" pathLength="1" />
+            <path d="M 100 330 L 150 330 L 210 260 L 350 260 L 410 190 L 540 190" stroke="rgba(127,1,31,0.55)" class="wire-line" pathLength="1" />
+          </g>
+        </svg>
+
+        <div class="cd-top">
+          <div class="cd-avail mono">
+            <span class="avail-dot" aria-hidden="true"></span>
+            <span>{SITE.availability.toUpperCase()}</span>
+          </div>
+          <span class="mono cd-loc">{SITE.location}</span>
+        </div>
+
+        <div class="cd-mid">
+          <h2 class="cd-title">Let's build something intelligent together.</h2>
+          <p class="cd-sub">
+            Reach out about software engineering internships, AI agent pipelines, FastAPI backends, or collaborative builds.
+          </p>
+        </div>
+
+        <div class="cd-actions">
+          <a href={`mailto:${SITE.email}`} class="btn-pill btn-wine">
+            <span>Email {SITE.email}</span>
+            <span class="btn-ico"><Icon name="envelope-simple" size={16} /></span>
+          </a>
+
+          <button type="button" class="copy-email-btn mono" data-copy-email={SITE.email}>
+            <span data-copy-label>Copy email</span>
+          </button>
+        </div>
+
+        <div class="cd-links">
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="social-pill">
+            <Icon name="github-logo" size={18} />
+            <span>GitHub</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="social-pill">
+            <Icon name="linkedin-logo" size={18} />
+            <span>LinkedIn</span>
+            <Icon name="arrow-up-right" size={14} />
+          </a>
+
+          <a
+            href={SITE.resumePath}
+            download={SITE.resumeDownloadName}
+            class="social-pill"
+          >
+            <Icon name="download-simple" size={18} />
+            <span>Download CV</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Functional Static-Safe Inquiry Form -->
+      <div class="contact-form-panel" data-reveal>
+        <div class="cf-head">
+          <span class="mono cf-kicker">DIRECT MESSAGE // OPEN IN MAIL APP</span>
+          <h3 class="cf-title">Send a project or internship note</h3>
+        </div>
+
+        <form class="cf-form" data-contact-form novalidate>
+          <div class="cf-field">
+            <label for="cf-name">Your name</label>
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Alex Rivera"
+              required
+            />
+            <span class="cf-err" data-err-for="name" aria-live="polite"></span>
+          </div>
+
+          <div class="cf-field">
+            <label for="cf-email">Your email</label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@company.com"
+              required
+            />
+            <span class="cf-err" data-err-for="email" aria-live="polite"></span>
+          </div>
+
+          <div class="cf-field">
+            <label for="cf-topic">Topic</label>
+            <select id="cf-topic" name="topic">
+              <option value="Internship Opportunity">Internship Opportunity</option>
+              <option value="AI / Agentic Project">AI / Agentic Project</option>
+              <option value="Backend / ML Collaboration">Backend / ML Collaboration</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+
+          <div class="cf-field">
+            <label for="cf-msg">Message</label>
+            <textarea
+              id="cf-msg"
+              name="message"
+              rows="4"
+              placeholder="Share a brief note about the role, project idea, or timeline..."
+              required
+            ></textarea>
+            <span class="cf-err" data-err-for="message" aria-live="polite"></span>
+          </div>
+
+          <div class="cf-submit-row">
+            <button type="submit" class="btn-pill btn-ink">
+              <span>Compose Email</span>
+              <span class="btn-ico"><Icon name="arrow-right" size={16} /></span>
+            </button>
+            <span class="cf-status mono" data-cf-status aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-sec {
+    background: var(--paper);
+  }
+
+  .contact-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .contact-dark {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 24px;
+    padding: clamp(26px, 3.6vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .contact-wire-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cd-top,
+  .cd-mid,
+  .cd-actions,
+  .cd-links {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cd-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cd-avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    color: var(--warm);
+  }
+
+  .avail-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+  }
+
+  .cd-loc {
+    font-size: 0.7rem;
+    color: rgba(244, 242, 238, 0.65);
+  }
+
+  .cd-title {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3.3rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    max-width: 14ch;
+  }
+
+  .cd-sub {
+    margin: 14px 0 0;
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: rgba(244, 242, 238, 0.78);
+    max-width: 48ch;
+  }
+
+  .cd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .copy-email-btn {
+    padding: 12px 18px;
+    border-radius: var(--r-pill);
+    border: 1px solid rgba(245, 235, 208, 0.25);
+    color: var(--warm);
+    font-size: 0.76rem;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .copy-email-btn:hover {
+    background: rgba(245, 235, 208, 0.12);
+    border-color: var(--warm);
+  }
+
+  .cd-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-light);
+  }
+
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(245, 235, 208, 0.16);
+    color: var(--paper);
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  .social-pill:hover {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: var(--white);
+  }
+
+  /* Right Form Card */
+  .contact-form-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(24px, 3vw, 38px);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .cf-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cf-kicker {
+    font-size: 0.68rem;
+    color: var(--acc);
+    font-weight: 700;
+  }
+
+  .cf-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .cf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cf-field label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cf-field input,
+  .cf-field select,
+  .cf-field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--r-3);
+    border: 1px solid var(--line-2);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.94rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .cf-field input::placeholder,
+  .cf-field textarea::placeholder {
+    color: #6B665E;
+  }
+
+  .cf-field input:focus,
+  .cf-field select:focus,
+  .cf-field textarea:focus {
+    outline: none;
+    border-color: var(--acc);
+    background: var(--white);
+  }
+
+  .cf-err {
+    min-height: 16px;
+    font-size: 0.78rem;
+    color: #B91C1C;
+    font-weight: 500;
+  }
+
+  .cf-submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cf-status {
+    font-size: 0.74rem;
+    color: var(--acc);
+  }
+
+  @media (max-width: 960px) {
+    .contact-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+:root {
+  /* Core Palette */
+  --paper: #F4F2EE;
+  --paper-2: #ECE9E2;
+  --warm: #F5EBD0;
+  --warm-soft: #FAF4E6;
+  --white: #FFFFFF;
+
+  --ink: #0E0E0E;
+  --ink-2: #2B2A28;
+  --mute: #5A564F;
+
+  --line: rgba(14, 14, 14, 0.12);
+  --line-2: rgba(14, 14, 14, 0.24);
+  --line-light: rgba(244, 242, 238, 0.14);
+
+  --acc: #7F011F;
+  --acc-deep: #580116;
+  --acc-soft: rgba(127, 1, 31, 0.08);
+  --acc-border: rgba(127, 1, 31, 0.24);
+  --status-ok: #15803D;
+
+  /* Typography */
+  --f-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --f-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Scale & Layout */
+  --gut: clamp(16px, 2.4vw, 36px);
+  --max: 1480px;
+  --sec: clamp(72px, 8vw, 128px);
+
+  /* Radii (Consistent hierarchy: cards 20px / 14px, inputs 10px, pills 999px) */
+  --r-1: 20px;
+  --r-2: 14px;
+  --r-3: 10px;
+  --r-pill: 999px;
+
+  /* Motion Curves */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-ui: 0.28s;
+}

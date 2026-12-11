@@ -1,0 +1,147 @@
+---
+import { JOURNEY } from '../data/portfolio';
+---
+
+<section id="journey" class="sec sec-line jny-sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="sec-title">Engineering journey</h2>
+      <p class="sec-sub">
+        Academic progression, verified certifications, and open-source project milestones.
+      </p>
+    </div>
+
+    <div class="jny-rail-wrap" data-journey>
+      <div class="jny-rail" aria-hidden="true">
+        <div class="jny-rail-fill" data-journey-fill></div>
+      </div>
+
+      <div class="jny-list">
+        {JOURNEY.map((item) => (
+          <article class="jny-row" data-reveal>
+            <div class="jny-meta">
+              <span class="mono jny-period">{item.period}</span>
+              <span class="mono jny-code">{item.code}</span>
+            </div>
+
+            <div class="jny-content">
+              <h3 class="jny-title">{item.title}</h3>
+              <p class="jny-org">{item.organization}</p>
+              <p class="jny-summary">{item.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .jny-sec {
+    background: var(--paper);
+  }
+
+  .jny-rail-wrap {
+    position: relative;
+    padding-left: clamp(24px, 4vw, 48px);
+  }
+
+  .jny-rail {
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .jny-rail-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--acc);
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  .jny-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .jny-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .jny-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .jny-row::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * clamp(24px, 4vw, 48px) + 1px);
+    top: 32px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2.5px solid var(--acc);
+  }
+
+  .jny-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .jny-period {
+    color: var(--acc);
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  .jny-code {
+    color: var(--mute);
+    font-size: 0.7rem;
+  }
+
+  .jny-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .jny-title {
+    margin: 0;
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .jny-org {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .jny-summary {
+    margin: 4px 0 0;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: var(--mute);
+    max-width: 62ch;
+  }
+
+  @media (max-width: 768px) {
+    .jny-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+</style>

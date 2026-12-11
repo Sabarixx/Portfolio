@@ -1,0 +1,316 @@
+---
+import { INTRO_COLUMNS, SITE } from '../data/portfolio';
+
+const TRAIL_IMAGES = [
+  '/images/project-agentic.webp',
+  '/images/project-mlforge.webp',
+  '/images/project-schoolgpt.webp',
+  '/images/project-shadow.webp',
+  '/images/studio-editorial.webp',
+];
+---
+
+<section id="about" class="sec intro-sec" data-trail-zone>
+  <!-- Blueprint Geometric Coordinate Grid Backdrop -->
+  <svg class="intro-bp" aria-hidden="true" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" data-intro-bp>
+    <defs>
+      <pattern id="intro-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(127,1,31,0.08)" stroke-width="1" />
+      </pattern>
+    </defs>
+    <rect width="800" height="520" fill="url(#intro-grid)" />
+    <g stroke="rgba(127,1,31,0.16)" fill="none" stroke-width="1">
+      <circle cx="620" cy="240" r="150" stroke-dasharray="3 5" />
+      <circle cx="620" cy="240" r="220" />
+      <line x1="620" y1="0" x2="620" y2="520" />
+      <line x1="360" y1="240" x2="800" y2="240" />
+      <rect x="580" y="200" width="80" height="80" transform="rotate(45 620 240)" />
+    </g>
+  </svg>
+
+  <!-- Pointer Image Trail Pool (Desktop Fine Pointer) -->
+  <div class="trail-layer" aria-hidden="true">
+    {TRAIL_IMAGES.map((src) => (
+      <img src={src} alt="" class="trail-img" width="240" height="180" loading="lazy" decoding="async" />
+    ))}
+  </div>
+
+  <div class="wrap intro-wrap">
+    <h2 class="intro-statement" data-scrub-words>{SITE.mainStatement}</h2>
+
+    <div class="intro-cols">
+      {INTRO_COLUMNS.map((col, idx) => (
+        <article class="intro-col" data-reveal>
+          <div class="intro-col-head">
+            <span class="mono col-idx">0{idx + 1}</span>
+            <h3 class="col-title mono">{col.title}</h3>
+          </div>
+          <p class="col-body">{col.body}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="studio-split" data-reveal>
+      <div class="studio-media-shell">
+        <div class="studio-media-core">
+          <img
+            src="/images/studio-editorial.webp"
+            alt="Editorial illustration of Sabarish's engineering workstation with neural graph and blueprint sketches"
+            width="1200"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="studio-cap mono">EDITORIAL WORKSPACE // CHENNAI</span>
+        </div>
+      </div>
+
+      <div class="studio-copy">
+        <h3 class="studio-heading">Engineering clarity from prompt to production.</h3>
+        <p class="studio-text">
+          Based in {SITE.location}, I am pursuing a B.E. in Computer Science and Engineering at
+          Sathyabama Institute of Science and Technology (8.28 CGPA through Semester 4). My work centers on
+          practical AI systems—combining stateful agent loops, FastAPI backends, local vector search, and
+          low-latency speech pipelines into software that solves real bottlenecks.
+        </p>
+        <div class="studio-meta">
+          <div class="meta-box">
+            <span class="mono meta-label">FOCUS</span>
+            <strong>Agentic AI, RAG, ML &amp; Backend</strong>
+          </div>
+          <div class="meta-box">
+            <span class="mono meta-label">STATUS</span>
+            <strong>{SITE.availability}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro-sec {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .intro-bp {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(66vw, 760px);
+    height: 620px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(circle at 70% 40%, #000 18%, transparent 74%);
+    -webkit-mask-image: radial-gradient(circle at 70% 40%, #000 18%, transparent 74%);
+  }
+
+  .trail-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .trail-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 190px;
+    height: 142px;
+    object-fit: cover;
+    border-radius: var(--r-2);
+    border: 1px solid var(--line-2);
+    box-shadow: 0 20px 44px rgba(14, 14, 14, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .intro-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(44px, 6vw, 76px);
+  }
+
+  .intro-statement {
+    margin: 0;
+    max-width: 26ch;
+    font-size: clamp(2rem, 3.8vw, 3.45rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .intro-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .intro-col {
+    padding: clamp(22px, 2.8vw, 34px) clamp(16px, 2.2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .intro-col + .intro-col {
+    border-left: 1px solid var(--line);
+  }
+
+  .intro-col:first-child {
+    padding-left: 0;
+  }
+
+  .intro-col:last-child {
+    padding-right: 0;
+  }
+
+  .intro-col-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .col-idx {
+    color: var(--acc);
+    font-weight: 600;
+  }
+
+  .col-title {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .col-body {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-2);
+  }
+
+  .studio-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+
+  /* Double-Bezel Editorial Shell */
+  .studio-media-shell {
+    padding: 8px;
+    border-radius: calc(var(--r-1) + 6px);
+    background: rgba(14, 14, 14, 0.04);
+    border: 1px solid var(--line);
+  }
+
+  .studio-media-core {
+    position: relative;
+    border-radius: var(--r-1);
+    overflow: hidden;
+    background: var(--warm);
+  }
+
+  .studio-media-core img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .studio-cap {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(14, 14, 14, 0.84);
+    color: var(--warm);
+    font-size: 0.68rem;
+  }
+
+  .studio-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .studio-heading {
+    margin: 0;
+    font-size: clamp(1.65rem, 2.7vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .studio-text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+
+  .studio-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .meta-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-label {
+    font-size: 0.68rem;
+    color: var(--acc);
+  }
+
+  .meta-box strong {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  @media (max-width: 960px) {
+    .intro-cols {
+      grid-template-columns: 1fr;
+    }
+
+    .intro-col {
+      padding: 20px 0;
+    }
+
+    .intro-col + .intro-col {
+      border-left: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .studio-split {
+      grid-template-columns: 1fr;
+    }
+
+    .trail-layer {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .studio-meta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

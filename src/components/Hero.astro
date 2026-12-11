@@ -1,0 +1,585 @@
+---
+import { NAV_LINKS, SITE } from '../data/portfolio';
+import Icon from './Icon.astro';
+---
+
+<section id="top" class="hero-outer" data-hero-wrap>
+  <div class="hero-stage">
+    <!-- Technical Geometric Blueprint Backdrop SVG -->
+    <svg class="hero-grid-svg" aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="hero-bp-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(245,235,208,0.11)" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="1200" height="800" fill="url(#hero-bp-grid)" />
+      <g stroke="rgba(245,235,208,0.22)" stroke-width="1" fill="none">
+        <circle cx="520" cy="410" r="240" stroke-dasharray="4 6" />
+        <circle cx="520" cy="410" r="340" stroke-opacity="0.45" />
+        <line x1="520" y1="40" x2="520" y2="760" stroke-opacity="0.35" />
+        <line x1="60" y1="410" x2="1080" y2="410" stroke-opacity="0.35" />
+        <path d="M 28 52 L 28 28 L 52 28" />
+        <path d="M 28 748 L 28 772 L 52 772" />
+      </g>
+    </svg>
+
+    <div class="hero-left">
+      <div class="hero-top">
+        <div class="hero-ident">
+          <img src="/images/avatar.webp" alt="Sabari illustrated avatar" width="38" height="38" />
+          <div class="hero-ident-text">
+            <span class="hero-short">{SITE.shortName}</span>
+            <span class="hero-coords mono">{SITE.coordinates}</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="hero-burger"
+          aria-label="Open menu"
+          data-hero-burger
+        >
+          <Icon name="list" size={20} />
+        </button>
+      </div>
+
+      <div class="hero-center" data-hero-stage>
+        <div class="hero-word-wrap">
+          <span class="hero-tag mono" data-hero-meta>[00 // AI.DEV]</span>
+          <h1 class="hero-display" data-hero-display>{SITE.displayName}</h1>
+          <span class="hero-tag-end mono" data-hero-meta>&lt;/ENGINEER&gt;</span>
+        </div>
+      </div>
+
+      <div class="hero-character-layer" data-parallax-wrap>
+        <img
+          src="/images/hero-character.webp"
+          alt="Editorial illustrated developer character representing Sabarish E"
+          width="782"
+          height="833"
+          class="hero-character"
+          data-hero-character
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+
+      <div class="hero-bottom" data-hero-bottom>
+        <p class="hero-role mono">— {SITE.title.toUpperCase()}</p>
+
+        <div class="hero-cta-row">
+          <a href="#projects" class="btn-pill btn-light" data-cursor="Explore">
+            <span>View my work</span>
+            <span class="btn-ico"><Icon name="arrow-right" size={16} /></span>
+          </a>
+          <a href="#contact" class="hero-link">Get in touch</a>
+        </div>
+
+        <div class="hero-badge">
+          <span class="badge-icon">
+            <Icon name="cpu" size={15} />
+          </span>
+          <span>{SITE.heroBadge}</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-panel" data-hero-panel aria-label="Introduction and resume">
+      <nav class="panel-nav" aria-label="Hero navigation">
+        {NAV_LINKS.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+
+      <div class="panel-intro">
+        <p class="panel-lead">
+          {SITE.heroIntroPrefix} <span class="acc-word">{SITE.heroIntroName}</span>.{' '}
+          {SITE.heroIntroMiddle} <span class="acc-word">{SITE.heroIntroAccent}</span>
+          {SITE.heroIntroSuffix}
+        </p>
+        <p class="panel-loc mono">{SITE.location}</p>
+      </div>
+
+      <div class="panel-footer">
+        <div class="cv-card">
+          <div class="cv-meta">
+            <span class="mono cv-kicker">RÉSUMÉ</span>
+            <strong class="cv-name">{SITE.fullName}</strong>
+            <span class="cv-sub">{SITE.title}</span>
+          </div>
+          <a
+            href={SITE.resumePath}
+            download={SITE.resumeDownloadName}
+            class="btn-pill btn-ink cv-btn"
+            data-cursor="PDF"
+          >
+            <span>Download CV</span>
+            <span class="btn-ico"><Icon name="download-simple" size={16} /></span>
+          </a>
+          <div class="cv-specs mono">
+            <span>PDF · 1 PAGE</span>
+            <a href={SITE.resumePath} target="_blank" rel="noopener noreferrer" class="cv-view">
+              Preview <Icon name="arrow-up-right" size={13} />
+            </a>
+          </div>
+        </div>
+
+        <div class="avail-box">
+          <div class="avail-head mono">
+            <span class="avail-dot" aria-hidden="true"></span>
+            <span>AVAILABILITY</span>
+          </div>
+          <p class="avail-copy">{SITE.availability}</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero-outer {
+    padding: 12px;
+    min-height: 100dvh;
+    display: flex;
+    background: var(--paper);
+  }
+
+  .hero-stage {
+    position: relative;
+    width: 100%;
+    min-height: calc(100dvh - 24px);
+    border-radius: 24px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 38% 36%, #99082b 0%, var(--acc) 48%, var(--acc-deep) 100%);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+    gap: 16px;
+    padding: clamp(16px, 2vw, 24px);
+  }
+
+  .hero-grid-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100%;
+    padding: 6px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 5;
+  }
+
+  .hero-ident {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-ident img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(245, 235, 208, 0.45);
+    object-fit: cover;
+  }
+
+  .hero-ident-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-short {
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  .hero-coords {
+    font-size: 0.68rem;
+    color: rgba(245, 235, 208, 0.78);
+  }
+
+  .hero-burger {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(244, 242, 238, 0.14);
+    border: 1px solid rgba(245, 235, 208, 0.28);
+    color: var(--white);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-center {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 360px;
+  }
+
+  .hero-word-wrap {
+    position: relative;
+    z-index: 1;
+    user-select: none;
+    transform: translateY(-6%);
+  }
+
+  .hero-display {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-size: clamp(6.4rem, 18vw, 16.8rem);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    text-shadow: 0 18px 40px rgba(32, 0, 8, 0.28);
+  }
+
+  .hero-tag,
+  .hero-tag-end {
+    display: inline-block;
+    font-size: 0.72rem;
+    color: rgba(245, 235, 208, 0.82);
+  }
+
+  .hero-tag {
+    margin-bottom: 6px;
+  }
+
+  .hero-tag-end {
+    display: block;
+    text-align: left;
+    margin-top: 8px;
+  }
+
+  .hero-character-layer {
+    position: absolute;
+    right: -12px;
+    bottom: -24px;
+    z-index: 3;
+    width: clamp(270px, 34vw, 505px);
+    pointer-events: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .hero-character {
+    width: 100%;
+    height: auto;
+    max-height: 78dvh;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 20px 38px rgba(18, 0, 4, 0.35));
+    will-change: transform;
+  }
+
+  .hero-bottom {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 480px;
+    padding-bottom: 4px;
+  }
+
+  .hero-role {
+    margin: 0;
+    font-size: 0.74rem;
+    color: var(--warm);
+    letter-spacing: 0.14em;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .hero-link {
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--white);
+    border-bottom: 1.5px solid rgba(245, 235, 208, 0.65);
+    padding-bottom: 3px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .hero-link:hover {
+    color: var(--warm);
+    border-color: var(--warm);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    padding: 7px 14px 7px 8px;
+    border-radius: var(--r-pill);
+    background: rgba(14, 14, 14, 0.36);
+    border: 1px solid rgba(245, 235, 208, 0.24);
+    font-size: 0.8rem;
+    color: var(--warm);
+  }
+
+  .badge-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(245, 235, 208, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--warm);
+  }
+
+  /* Right Floating Intro & Resume Panel */
+  .hero-panel {
+    position: relative;
+    z-index: 4;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 18px;
+    padding: clamp(20px, 2.2vw, 30px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 24px 60px rgba(14, 14, 14, 0.24);
+  }
+
+  .panel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    flex-wrap: nowrap;
+  }
+
+  .panel-nav a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  .panel-nav a:hover {
+    color: var(--acc);
+  }
+
+  .panel-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .panel-lead {
+    margin: 0;
+    font-size: clamp(1.3rem, 1.85vw, 1.78rem);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .acc-word {
+    color: var(--acc);
+    font-weight: 700;
+  }
+
+  .panel-loc {
+    margin: 0;
+    color: var(--mute);
+    font-size: 0.74rem;
+  }
+
+  .panel-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cv-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cv-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cv-kicker {
+    font-size: 0.68rem;
+    color: var(--mute);
+  }
+
+  .cv-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .cv-sub {
+    font-size: 0.82rem;
+    color: var(--mute);
+  }
+
+  .cv-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cv-specs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--mute);
+  }
+
+  .cv-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--acc);
+    font-weight: 600;
+  }
+
+  .cv-view:hover {
+    text-decoration: underline;
+  }
+
+  .avail-box {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .avail-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    color: var(--acc);
+    font-weight: 600;
+  }
+
+  .avail-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--status-ok);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.18);
+  }
+
+  .avail-copy {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1120px) {
+    .hero-stage {
+      grid-template-columns: minmax(0, 1fr) 330px;
+    }
+
+    .hero-character-layer {
+      width: clamp(240px, 34vw, 420px);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero-outer {
+      padding: 8px;
+    }
+
+    .hero-stage {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      gap: 20px;
+      padding: 18px;
+    }
+
+    .hero-burger {
+      display: inline-flex;
+    }
+
+    .panel-nav {
+      display: none;
+    }
+
+    .hero-center {
+      min-height: auto;
+      align-items: flex-start;
+      padding-top: 24px;
+    }
+
+    .hero-display {
+      font-size: clamp(5.8rem, 26vw, 11rem);
+    }
+
+    .hero-character-layer {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: min(76%, 320px);
+      margin: -22px auto 0;
+    }
+
+    .hero-bottom {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero-center {
+      flex-direction: column;
+      min-height: auto;
+    }
+
+    .hero-word-wrap {
+      transform: none;
+    }
+
+    .hero-character-layer {
+      width: min(82%, 280px);
+      margin: -12px auto 0;
+    }
+  }
+</style>

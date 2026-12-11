@@ -1,0 +1,297 @@
+---
+import { SERVICES } from '../data/portfolio';
+---
+
+<section id="services" class="sec sec-line svc-sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-kicker">02 // CAPABILITIES</span>
+      <h2 class="sec-title">Areas of engineering focus</h2>
+      <p class="sec-sub">
+        Core development capabilities built through hands-on engineering projects and academic coursework—open for internships and collaborative builds.
+      </p>
+    </div>
+
+    <div class="svc-layout">
+      <div class="svc-list" data-ix>
+        <div class="ix-hl" aria-hidden="true" data-ix-hl></div>
+
+        {SERVICES.map((svc, idx) => (
+          <div
+            class={`ix-r ${idx === 0 ? 'is-act' : ''}`}
+            data-ix-row={idx}
+            tabindex="0"
+            role="button"
+            aria-label={`${svc.title}: ${svc.description}`}
+          >
+            <div class="ix-num mono">
+              <span>{svc.index}</span>
+              <span class="ix-code">{svc.code}</span>
+            </div>
+
+            <div class="ix-main">
+              <h3 class="ix-title">{svc.title}</h3>
+              <div class="ix-focus">
+                {svc.focus.map((f) => (
+                  <span class="mono ix-tag">{f}</span>
+                ))}
+              </div>
+            </div>
+
+            <p class="ix-desc">{svc.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Visual Architecture Preview Dock -->
+      <div class="svc-dock" data-dock aria-hidden="true">
+        <div class="dock-head mono">
+          <span>PREVIEW // ARCHITECTURAL CONCEPT</span>
+          <span data-dock-counter>01 / 05</span>
+        </div>
+        <div class="dock-stage">
+          {SERVICES.map((svc, idx) => (
+            <img
+              src={svc.image}
+              alt={svc.imageAlt}
+              class={idx === 0 ? 'is-on' : ''}
+              data-dock-img={idx}
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </div>
+        <div class="dock-foot mono" data-dock-label>
+          CAP.01 — AI Application Development
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Spring-Smoothed Hover Preview (Desktop Fine Pointer) -->
+  <div class="svc-float" data-ix-float aria-hidden="true">
+    {SERVICES.map((svc, idx) => (
+      <img
+        src={svc.image}
+        alt=""
+        class={idx === 0 ? 'is-on' : ''}
+        data-float-img={idx}
+        loading="lazy"
+      />
+    ))}
+  </div>
+</section>
+
+<style>
+  .svc-sec {
+    position: relative;
+    background: var(--paper);
+  }
+
+  .svc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+    gap: clamp(24px, 4vw, 52px);
+    align-items: start;
+  }
+
+  .svc-list {
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+
+  .ix-hl {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 110px;
+    background: var(--warm);
+    border-radius: var(--r-2);
+    border: 1px solid var(--acc-border);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ix-r {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    padding: clamp(20px, 2.3vw, 28px) 18px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+
+  .ix-num {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--acc);
+    font-weight: 700;
+  }
+
+  .ix-code {
+    font-size: 0.66rem;
+    color: var(--mute);
+    font-weight: 500;
+  }
+
+  .ix-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ix-title {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    transition: transform 0.35s var(--ease), color 0.25s ease;
+  }
+
+  .ix-r.is-act .ix-title {
+    color: var(--acc);
+    transform: translateX(4px);
+  }
+
+  .ix-focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ix-tag {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(14, 14, 14, 0.05);
+    color: var(--ink-2);
+  }
+
+  .ix-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.52;
+    color: var(--mute);
+  }
+
+  .svc-dock {
+    position: sticky;
+    top: 96px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(14, 14, 14, 0.07);
+  }
+
+  .dock-head,
+  .dock-foot {
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.68rem;
+    color: var(--mute);
+    background: var(--paper);
+  }
+
+  .dock-head {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dock-foot {
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .dock-stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+
+  .dock-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.45s var(--ease), transform 0.65s var(--ease);
+  }
+
+  .dock-stage img.is-on {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+  }
+
+  /* Floating Cursor Preview */
+  .svc-float {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 180px;
+    border-radius: var(--r-2);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    border: 2px solid var(--white);
+    box-shadow: 0 24px 50px rgba(14, 14, 14, 0.25);
+    transition: opacity 0.25s ease;
+  }
+
+  .svc-float.is-on {
+    opacity: 1;
+  }
+
+  .svc-float img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+
+  .svc-float img.is-on {
+    opacity: 1;
+  }
+
+  @media (max-width: 1023px) {
+    .svc-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .svc-dock,
+    .svc-float {
+      display: none;
+    }
+
+    .ix-r {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-inline: 8px;
+    }
+
+    .ix-num {
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+</style>

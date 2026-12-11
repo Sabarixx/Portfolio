@@ -1,0 +1,69 @@
+---
+import { NAV_LINKS, SITE } from '../data/portfolio';
+import Icon from './Icon.astro';
+---
+
+<header class="hd" data-header>
+  <div class="wrap hd-in">
+    <a href="#top" class="hd-brand" aria-label="Sabari home">
+      <img src="/images/avatar.webp" alt="" width="30" height="30" />
+      <span>{SITE.shortName}</span>
+    </a>
+
+    <nav class="hd-nav" aria-label="Primary navigation">
+      {NAV_LINKS.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="hd-actions">
+      <a href="#contact" class="btn-pill btn-wine">
+        <span>Get in touch</span>
+        <span class="btn-ico">
+          <Icon name="arrow-right" size={16} />
+        </span>
+      </a>
+      <button
+        type="button"
+        class="burger-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-burger
+      >
+        <Icon name="list" size={20} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="mnav" data-mnav aria-hidden="true">
+  <div class="mnav-top">
+    <span class="mono" style="color: var(--warm);">SABARI // NAVIGATION</span>
+    <button type="button" class="mnav-close" aria-label="Close navigation menu" data-mnav-close>
+      <Icon name="x" size={20} />
+    </button>
+  </div>
+
+  <nav class="mnav-links" aria-label="Mobile navigation">
+    {NAV_LINKS.map((item) => (
+      <a href={item.href} data-mnav-link>{item.label}</a>
+    ))}
+    <a href="#education" data-mnav-link>Education</a>
+    <a href="#certifications" data-mnav-link>Certifications</a>
+  </nav>
+
+  <div class="mnav-foot">
+    <a href={`mailto:${SITE.email}`} class="mono" style="color: var(--paper);">
+      {SITE.email}
+    </a>
+    <a
+      href={SITE.resumePath}
+      download={SITE.resumeDownloadName}
+      class="btn-pill btn-light"
+    >
+      <span>Download CV</span>
+      <span class="btn-ico"><Icon name="download-simple" size={16} /></span>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,283 @@
+---
+import { PROCESS_STEPS } from '../data/portfolio';
+import Icon from './Icon.astro';
+
+const STEP_ICONS = ['compass', 'blueprint', 'terminal-window', 'shield-check', 'rocket-launch'];
+---
+
+<section id="process" class="sec sec-line proc-sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="sec-title">How systems go from concept to production</h2>
+      <p class="sec-sub">
+        A structured five-stage engineering workflow designed for reliability, speed, and measurable results.
+      </p>
+    </div>
+
+    <div class="proc-bento">
+      <!-- First two steps + Animated Blueprint Signal Module = 3 balanced top cells -->
+      {PROCESS_STEPS.slice(0, 2).map((step, idx) => (
+        <article class={`proc-card ${idx === 1 ? 'proc-card--dark' : ''}`} data-reveal>
+          <div class="proc-card-top">
+            <span class="mono proc-phase">{step.phase}</span>
+            <span class="proc-ico">
+              <Icon name={idx === 0 ? 'compass' : 'cpu'} size={18} />
+            </span>
+          </div>
+          <div class="proc-card-body">
+            <div class="proc-title-row">
+              <span class="proc-num">{step.index}</span>
+              <h3 class="proc-title">{step.title}</h3>
+            </div>
+            <p class="proc-desc">{step.description}</p>
+            <p class="proc-detail">{step.detail}</p>
+          </div>
+        </article>
+      ))}
+
+      <!-- Animated Geometric Blueprint Signal Trace Card -->
+      <article class="proc-card proc-card--blueprint" data-bp-diagram aria-label="Automated engineering signal schematic">
+        <div class="proc-card-top">
+          <span class="mono proc-phase">BLUEPRINT // LOOP</span>
+          <span class="mono proc-coords">01 → 05</span>
+        </div>
+
+        <div class="bp-canvas-box">
+          <svg viewBox="0 0 320 180" class="bp-circuit" aria-hidden="true">
+            <defs>
+              <pattern id="proc-bp-sub" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(127,1,31,0.09)" stroke-width="0.8" />
+              </pattern>
+            </defs>
+            <rect width="320" height="180" fill="url(#proc-bp-sub)" rx="10" />
+
+            <!-- Connected node coordinates -->
+            <g fill="rgba(14,14,14,0.2)">
+              <circle cx="36" cy="130" r="3" />
+              <circle cx="96" cy="52" r="3" />
+              <circle cx="160" cy="118" r="3" />
+              <circle cx="224" cy="48" r="3" />
+              <circle cx="284" cy="126" r="3" />
+            </g>
+
+            <!-- Base track -->
+            <path
+              d="M 36 130 L 64 130 L 96 52 L 128 52 L 160 118 L 194 118 L 224 48 L 254 48 L 284 126"
+              fill="none"
+              stroke="rgba(14,14,14,0.16)"
+              stroke-width="1.6"
+              stroke-dasharray="3 4"
+            />
+
+            <!-- Animated wine-red blueprint circuit trace -->
+            <path
+              class="bp-trace-path"
+              data-bp-path
+              d="M 36 130 L 64 130 L 96 52 L 128 52 L 160 118 L 194 118 L 224 48 L 254 48 L 284 126"
+              fill="none"
+              stroke="#7F011F"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Pulsing nodes at each of the 5 stages -->
+            <g class="bp-nodes" data-bp-nodes>
+              <circle cx="36" cy="130" r="6" fill="#F4F2EE" stroke="#7F011F" stroke-width="2" />
+              <circle cx="96" cy="52" r="6" fill="#F4F2EE" stroke="#7F011F" stroke-width="2" />
+              <circle cx="160" cy="118" r="6" fill="#F4F2EE" stroke="#7F011F" stroke-width="2" />
+              <circle cx="224" cy="48" r="6" fill="#F4F2EE" stroke="#7F011F" stroke-width="2" />
+              <circle cx="284" cy="126" r="6" fill="#7F011F" stroke="#F5EBD0" stroke-width="2" />
+            </g>
+
+            <!-- Traveling signal head -->
+            <circle cx="36" cy="130" r="4.5" fill="#7F011F" opacity="0" data-bp-head />
+          </svg>
+        </div>
+
+        <p class="proc-detail mono" style="margin: 0; font-size: 0.72rem;">
+          CLOSED-LOOP ITERATION · VALIDATED BEFORE RELEASE
+        </p>
+      </article>
+
+      <!-- Bottom 3 steps = 3 balanced bottom cells -->
+      {PROCESS_STEPS.slice(2).map((step, idx) => (
+        <article class={`proc-card ${idx === 1 ? 'proc-card--warm' : ''}`} data-reveal>
+          <div class="proc-card-top">
+            <span class="mono proc-phase">{step.phase}</span>
+            <span class="proc-ico">
+              <Icon name={STEP_ICONS[idx + 2]} size={18} />
+            </span>
+          </div>
+          <div class="proc-card-body">
+            <div class="proc-title-row">
+              <span class="proc-num">{step.index}</span>
+              <h3 class="proc-title">{step.title}</h3>
+            </div>
+            <p class="proc-desc">{step.description}</p>
+            <p class="proc-detail">{step.detail}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .proc-sec {
+    background: var(--paper);
+  }
+
+  .proc-bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .proc-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    padding: clamp(22px, 2.4vw, 30px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 250px;
+    transition: transform 0.35s var(--ease), border-color 0.3s ease;
+  }
+
+  .proc-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--acc-border);
+  }
+
+  .proc-card--dark {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: rgba(245, 235, 208, 0.14);
+  }
+
+  .proc-card--warm {
+    background: var(--warm);
+    color: var(--ink);
+    border-color: rgba(127, 1, 31, 0.16);
+  }
+
+  .proc-card--blueprint {
+    background: var(--paper-2);
+    border: 1px solid var(--line-2);
+    gap: 14px;
+  }
+
+  .proc-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .proc-phase {
+    font-size: 0.7rem;
+    color: var(--acc);
+    font-weight: 700;
+  }
+
+  .proc-card--dark .proc-phase {
+    color: var(--warm);
+  }
+
+  .proc-coords {
+    font-size: 0.7rem;
+    color: var(--mute);
+  }
+
+  .proc-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--acc-soft);
+    color: var(--acc);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .proc-card--dark .proc-ico {
+    background: rgba(245, 235, 208, 0.12);
+    color: var(--warm);
+  }
+
+  .proc-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .proc-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .proc-num {
+    font-family: var(--f-display);
+    font-weight: 900;
+    font-size: 2.3rem;
+    line-height: 1;
+    color: var(--acc);
+  }
+
+  .proc-card--dark .proc-num {
+    color: var(--warm);
+  }
+
+  .proc-title {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 2.1rem;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+
+  .proc-desc {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .proc-detail {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.52;
+    opacity: 0.76;
+  }
+
+  .bp-canvas-box {
+    width: 100%;
+    border-radius: var(--r-2);
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 8px;
+  }
+
+  .bp-circuit {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 1024px) {
+    .proc-bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .proc-bento {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+{
+  "name": "Sabari — Sabarish E Portfolio",
+  "short_name": "Sabari",
+  "description": "AI Developer & Software Engineer Portfolio of Sabarish E",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F2EE",
+  "theme_color": "#7F011F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

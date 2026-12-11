@@ -1,0 +1,250 @@
+---
+import { MARQUEE_TECH, SKILL_GROUPS } from '../data/portfolio';
+---
+
+<section id="skills" class="sec sec-line skills-sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="sec-kicker">01 // TECHNICAL STACK</span>
+      <h2 class="sec-title">Technologies &amp; engineering core</h2>
+      <p class="sec-sub">
+        Verified tools, frameworks, and computer science fundamentals applied across AI systems and backend APIs.
+      </p>
+    </div>
+  </div>
+
+  <!-- Single Kinetic Marquee Strip (One marquee per page discipline) -->
+  <div class="mq-wrap" aria-label="Technology highlights">
+    <div class="mq-track" data-marquee>
+      {[...MARQUEE_TECH, ...MARQUEE_TECH].map((item) => (
+        <span class="mq-item">
+          <span class="mq-dot" aria-hidden="true"></span>
+          <span>{item}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Filter Controls -->
+    <div class="skill-filters" role="tablist" aria-label="Filter skills by category" data-skill-tabs>
+      <button type="button" class="sf-btn is-active" data-skill-filter="all" role="tab" aria-selected="true">
+        All Modules
+      </button>
+      {SKILL_GROUPS.map((group) => (
+        <button
+          type="button"
+          class="sf-btn"
+          data-skill-filter={group.code}
+          role="tab"
+          aria-selected="false"
+        >
+          {group.title}
+        </button>
+      ))}
+    </div>
+
+    <!-- Categorized Blueprint Skill Cards -->
+    <div class="skill-grid" data-skill-grid>
+      {SKILL_GROUPS.map((group) => (
+        <article class="skill-card" data-skill-card={group.code} data-reveal>
+          <div class="skill-card-head">
+            <span class="mono skill-code">{group.code}</span>
+            <span class="mono skill-count">{group.items.length} TOOLS</span>
+          </div>
+          <h3 class="skill-title">{group.title}</h3>
+          <ul class="skill-pills">
+            {group.items.map((item) => (
+              <li class="skill-pill" data-skill-pill>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-sec {
+    background: var(--paper);
+  }
+
+  .mq-wrap {
+    width: 100%;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--warm-soft);
+    padding-block: 16px;
+    margin-bottom: clamp(32px, 4.5vw, 52px);
+  }
+
+  .mq-track {
+    display: flex;
+    width: max-content;
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .mq-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .mq-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--acc);
+    transform: rotate(45deg);
+  }
+
+  .skill-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .sf-btn {
+    padding: 8px 16px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    background: var(--white);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+
+  .sf-btn:hover {
+    border-color: var(--acc);
+    color: var(--acc);
+  }
+
+  .sf-btn.is-active {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: var(--white);
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  /* Balanced 2 + 3 bento distribution across 6 columns (no empty cells!) */
+  .skill-card:nth-child(1) { grid-column: span 2; }
+  .skill-card:nth-child(2) { grid-column: span 2; }
+  .skill-card:nth-child(3) { grid-column: span 2; }
+  .skill-card:nth-child(4) { grid-column: span 3; }
+  .skill-card:nth-child(5) { grid-column: span 3; }
+
+  .skill-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    padding: clamp(20px, 2.2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s var(--ease);
+  }
+
+  .skill-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--acc-border);
+    box-shadow: 0 18px 40px rgba(14, 14, 14, 0.06);
+  }
+
+  .skill-card.is-hidden {
+    display: none;
+  }
+
+  .skill-grid.is-filtered .skill-card {
+    grid-column: span 6;
+  }
+
+  .skill-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .skill-code {
+    color: var(--acc);
+    font-weight: 700;
+  }
+
+  .skill-count {
+    color: var(--mute);
+    font-size: 0.7rem;
+  }
+
+  .skill-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .skill-pills {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-pill {
+    padding: 7px 13px;
+    border-radius: var(--r-pill);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+  }
+
+  .skill-pill:hover {
+    background: var(--warm);
+    border-color: var(--acc-border);
+    color: var(--acc);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 1024px) {
+    .skill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-card:nth-child(n) {
+      grid-column: span 1;
+    }
+
+    .skill-card:nth-child(5) {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .skill-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .skill-card:nth-child(n),
+    .skill-grid.is-filtered .skill-card {
+      grid-column: span 1;
+    }
+  }
+</style>

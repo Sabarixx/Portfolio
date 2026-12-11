@@ -1,0 +1,113 @@
+---
+import { SITE } from '../data/portfolio';
+import '@fontsource/big-shoulders-display/latin-700';
+import '@fontsource/big-shoulders-display/latin-800';
+import '@fontsource/big-shoulders-display/latin-900';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import Preloader from '../components/Preloader.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE.pageTitle, description = SITE.metaDescription } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#7F011F" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/studio-editorial.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: SITE.fullName,
+        alternateName: SITE.shortName,
+        jobTitle: SITE.title,
+        email: SITE.email,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Chennai',
+          addressRegion: 'Tamil Nadu',
+          addressCountry: 'IN',
+        },
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Sathyabama Institute of Science and Technology',
+        },
+        sameAs: [SITE.github, SITE.linkedin],
+        knowsAbout: [
+          'Agentic AI',
+          'LangGraph',
+          'LangChain',
+          'Retrieval-Augmented Generation',
+          'FastAPI',
+          'Python',
+          'Machine Learning',
+          'Voice AI',
+        ],
+      })}
+    />
+
+    <!-- Synchronous Preloader Guard to Prevent FOUC -->
+    <script is:inline>
+      (function () {
+        var h = document.documentElement;
+        h.classList.add('js');
+        try {
+          var seen = sessionStorage.getItem('sabari_seen');
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!seen && !reduce) h.classList.add('ld');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="sr-only">Skip to main content</a>
+
+    <Preloader />
+    <Header />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Custom Context Cursor -->
+    <div class="cur" data-cur aria-hidden="true">
+      <span class="cur-pill">
+        <span data-cur-text>Open</span>
+        <Icon name="arrow-up-right" size={12} />
+      </span>
+    </div>
+
+    <script>
+      import '../scripts/app.js';
+    </script>
+  </body>
+</html>
