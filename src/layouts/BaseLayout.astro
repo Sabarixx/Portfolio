@@ -17,6 +17,9 @@ interface Props {
 }
 
 const { title = SITE.pageTitle, description = SITE.metaDescription } = Astro.props;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://portfolio-one-olive-b0kpafeagv.vercel.app';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL('/images/og-cover.png', siteOrigin).toString();
 ---
 
 <!doctype html>
@@ -27,15 +30,23 @@ const { title = SITE.pageTitle, description = SITE.metaDescription } = Astro.pro
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#7F011F" />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.shortName} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/studio-editorial.webp" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sabari — Sabarish E, AI Developer & Software Engineer Portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content="Sabari — Sabarish E, AI Developer & Software Engineer Portfolio" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -47,6 +58,7 @@ const { title = SITE.pageTitle, description = SITE.metaDescription } = Astro.pro
         '@type': 'Person',
         name: SITE.fullName,
         alternateName: SITE.shortName,
+        url: siteOrigin,
         jobTitle: SITE.title,
         email: SITE.email,
         address: {
