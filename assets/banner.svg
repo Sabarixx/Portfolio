@@ -1,62 +1,333 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="100%" height="100%" role="img" aria-label="SABARI — Sabarish E AI Developer and Software Engineer Portfolio Banner">
   <defs>
     <style>
-      .f-display {
-        font-family: 'Big Shoulders Display', 'Arial Narrow', 'Bahnschrift', 'Segoe UI', sans-serif;
-      }
       .f-sans {
-        font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       }
       .f-mono {
-        font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-family: 'JetBrains Mono', 'Cascadia Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
       }
 
-      @keyframes orbitSpin {
-        0% { stroke-dashoffset: 0; }
-        100% { stroke-dashoffset: -120; }
-      }
-      @keyframes signalFlow {
-        0% { stroke-dashoffset: 180; }
+      /* ===== Seamless 60fps Animations (GPU-composited + exact pathLength math) ===== */
+
+      /* 1. Outer Charcoal Frame Perimeter Energy Beam */
+      @keyframes railLoop {
+        0%   { stroke-dashoffset: 100; }
         100% { stroke-dashoffset: 0; }
       }
-      @keyframes statusPulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.45; }
+      .frame-beam {
+        stroke-dasharray: 14 86;
+        animation: railLoop 8s linear infinite;
+      }
+      .frame-beam-trail {
+        stroke-dasharray: 6 94;
+        animation: railLoop 8s linear infinite;
+        animation-delay: -4s;
       }
 
-      .bp-orbit {
-        stroke-dasharray: 6 8;
-        animation: orbitSpin 18s linear infinite;
+      /* 2. Ambient Wine Stage Glow Orbs */
+      @keyframes orbFloatA {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.72; }
+        50%      { transform: translate3d(-26px, 18px, 0) scale(1.08); opacity: 0.96; }
       }
-      .bp-trace {
-        stroke-dasharray: 10 6;
-        animation: signalFlow 6s linear infinite;
+      @keyframes orbFloatB {
+        0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.56; }
+        50%      { transform: translate3d(24px, -20px, 0) scale(1.10); opacity: 0.86; }
       }
-      .live-dot {
-        animation: statusPulse 2.4s ease-in-out infinite;
+      .ambient-orb-a {
+        transform-origin: 578px 218px;
+        animation: orbFloatA 12s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      }
+      .ambient-orb-b {
+        transform-origin: 220px 180px;
+        animation: orbFloatB 16s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      }
+
+      /* 3. Multi-Ring Precision Orbital Radar (origin 0,0 inside translate group) */
+      @keyframes spinCW {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+      @keyframes spinCCW {
+        from { transform: rotate(360deg); }
+        to   { transform: rotate(0deg); }
+      }
+      .orbit-outer {
+        transform-origin: 0px 0px;
+        animation: spinCW 32s linear infinite;
+      }
+      .orbit-mid {
+        transform-origin: 0px 0px;
+        animation: spinCCW 24s linear infinite;
+      }
+      .orbit-inner {
+        transform-origin: 0px 0px;
+        animation: spinCW 12s linear infinite;
+      }
+      .radar-sweep {
+        transform-origin: 0px 0px;
+        animation: spinCW 8s linear infinite;
+      }
+
+      /* 4. Concentric Radar Ping Rings */
+      @keyframes radarPing {
+        0%   { transform: scale(0.55); opacity: 0.68; }
+        75%  { opacity: 0.14; }
+        100% { transform: scale(2.55); opacity: 0; }
+      }
+      .ping-a {
+        transform-origin: 0px 0px;
+        animation: radarPing 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+      .ping-b {
+        transform-origin: 0px 0px;
+        animation: radarPing 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        animation-delay: -2s;
+      }
+
+      /* 5. Optical Viewfinder Calibration Corners */
+      @keyframes bracketBreathTL {
+        0%, 100% { transform: translate3d(0px, 0px, 0); opacity: 0.55; }
+        50%      { transform: translate3d(-3px, -3px, 0); opacity: 0.94; }
+      }
+      @keyframes bracketBreathBL {
+        0%, 100% { transform: translate3d(0px, 0px, 0); opacity: 0.55; }
+        50%      { transform: translate3d(-3px, 3px, 0); opacity: 0.94; }
+      }
+      @keyframes bracketBreathTR {
+        0%, 100% { transform: translate3d(0px, 0px, 0); opacity: 0.48; }
+        50%      { transform: translate3d(3px, -3px, 0); opacity: 0.88; }
+      }
+      @keyframes bracketBreathBR {
+        0%, 100% { transform: translate3d(0px, 0px, 0); opacity: 0.48; }
+        50%      { transform: translate3d(3px, 3px, 0); opacity: 0.88; }
+      }
+      .brk-tl { animation: bracketBreathTL 6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .brk-bl { animation: bracketBreathBL 6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .brk-tr { animation: bracketBreathTR 6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .brk-br { animation: bracketBreathBR 6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+
+      /* 6. SABARI Typography Specular Sheen and Pill Glints (applied to wrapper group) */
+      @keyframes wordSheen {
+        0%   { transform: translate3d(-220px, 0px, 0); opacity: 0; }
+        10%  { opacity: 0.95; }
+        44%  { transform: translate3d(560px, 0px, 0); opacity: 0.95; }
+        52%  { opacity: 0; }
+        100% { transform: translate3d(560px, 0px, 0); opacity: 0; }
+      }
+      .sabari-sheen {
+        animation: wordSheen 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+
+      @keyframes pillGlint {
+        0%   { transform: translate3d(-110px, 0px, 0); opacity: 0; }
+        12%  { opacity: 0.68; }
+        46%  { transform: translate3d(250px, 0px, 0); opacity: 0.68; }
+        55%  { opacity: 0; }
+        100% { transform: translate3d(250px, 0px, 0); opacity: 0; }
+      }
+      .pill-sheen {
+        animation: pillGlint 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        animation-delay: -3s;
+      }
+
+      @keyframes availGlint {
+        0%   { transform: translate3d(-130px, 0px, 0); opacity: 0; }
+        12%  { opacity: 0.55; }
+        48%  { transform: translate3d(460px, 0px, 0); opacity: 0.55; }
+        56%  { opacity: 0; }
+        100% { transform: translate3d(460px, 0px, 0); opacity: 0; }
+      }
+      .avail-sheen {
+        animation: availGlint 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        animation-delay: -1.5s;
+      }
+
+      /* 7. Micro Cursor and Telemetry Signal Bars */
+      @keyframes softBlink {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0.22; }
+      }
+      .cursor-pulse {
+        animation: softBlink 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      }
+
+      @keyframes eqBar {
+        0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+        50%      { transform: scaleY(1); opacity: 0.96; }
+      }
+      .eq-1 { transform-origin: 0px 10px; animation: eqBar 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+      .eq-2 { transform-origin: 0px 10px; animation: eqBar 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -0.6s; }
+      .eq-3 { transform-origin: 0px 10px; animation: eqBar 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -1.2s; }
+
+      /* 8. Blueprint Circuit Packet Flow (pathLength=100) */
+      @keyframes circuitComet {
+        0%   { stroke-dashoffset: 18; opacity: 0; }
+        8%   { opacity: 1; }
+        84%  { opacity: 1; }
+        96%, 100% { stroke-dashoffset: -100; opacity: 0; }
+      }
+      .bp-comet {
+        stroke-dasharray: 18 100;
+        animation: circuitComet 4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+      }
+
+      @keyframes bridgeFlow {
+        0%   { stroke-dashoffset: 100; }
+        100% { stroke-dashoffset: 0; }
+      }
+      .bridge-beam {
+        stroke-dasharray: 28 72;
+        animation: bridgeFlow 3s linear infinite;
+      }
+
+      /* 9. Status Sonar Beacons */
+      @keyframes statusCore {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50%      { transform: scale(0.84); opacity: 0.72; }
+      }
+      @keyframes statusRing {
+        0%   { transform: scale(0.8); opacity: 0.85; }
+        75%  { opacity: 0.14; }
+        100% { transform: scale(2.6); opacity: 0; }
+      }
+      .live-core {
+        transform-origin: 0px 0px;
+        animation: statusCore 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      }
+      .live-ring {
+        transform-origin: 0px 0px;
+        animation: statusRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+
+      /* 10. Header Divider Tracer (pathLength=100, dash 20 100 -> 20..-100) */
+      @keyframes ruleSweep {
+        0%   { stroke-dashoffset: 20; opacity: 0; }
+        10%  { opacity: 0.9; }
+        75%  { opacity: 0.9; }
+        92%, 100% { stroke-dashoffset: -100; opacity: 0; }
+      }
+      .header-sweep {
+        stroke-dasharray: 20 100;
+        animation: ruleSweep 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+
+      /* 11. Right Showcase 4-Card Choreographed Wave (8s cycle, synchronized peaks at 0.8s, 2.8s, 4.8s, 6.8s) */
+      @keyframes cardLift {
+        0%, 30%, 100% { transform: translate3d(0px, 0px, 0); }
+        10%, 18%      { transform: translate3d(5px, -2px, 0); }
+      }
+      @keyframes cardGlowBar {
+        0%, 30%, 100% { opacity: 0.14; transform: scaleY(0.5); }
+        10%, 18%      { opacity: 1; transform: scaleY(1); }
+      }
+      @keyframes badgeSheen {
+        0%, 30%, 100% { opacity: 0; transform: translate3d(-44px, 0, 0); }
+        12%           { opacity: 0.85; }
+        24%           { opacity: 0; transform: translate3d(125px, 0, 0); }
+      }
+      @keyframes busBead {
+        0%        { transform: translate3d(0px, 0px, 0); opacity: 0; }
+        8%, 16%   { transform: translate3d(0px, 0px, 0); opacity: 1; }
+        34%, 42%  { transform: translate3d(0px, 56px, 0); opacity: 1; }
+        59%, 67%  { transform: translate3d(0px, 112px, 0); opacity: 1; }
+        84%, 89%  { transform: translate3d(0px, 168px, 0); opacity: 1; }
+        95%, 100% { transform: translate3d(0px, 168px, 0); opacity: 0; }
+      }
+      @keyframes nodeLit {
+        0%, 30%, 100% { transform: scale(1); opacity: 0.45; }
+        10%, 18%      { transform: scale(1.48); opacity: 1; }
+      }
+
+      .proj-row-1 { animation: cardLift 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: 0s; }
+      .proj-row-2 { animation: cardLift 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -6s; }
+      .proj-row-3 { animation: cardLift 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -4s; }
+      .proj-row-4 { animation: cardLift 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -2s; }
+
+      .bar-1 { transform-origin: 2px 24px; animation: cardGlowBar 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: 0s; }
+      .bar-2 { transform-origin: 2px 24px; animation: cardGlowBar 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -6s; }
+      .bar-3 { transform-origin: 2px 24px; animation: cardGlowBar 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -4s; }
+      .bar-4 { transform-origin: 2px 24px; animation: cardGlowBar 8s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: -2s; }
+
+      .badge-sweep-1 { animation: badgeSheen 8s cubic-bezier(0.65, 0, 0.35, 1) infinite; animation-delay: 0s; }
+      .badge-sweep-2 { animation: badgeSheen 8s cubic-bezier(0.65, 0, 0.35, 1) infinite; animation-delay: -6s; }
+      .badge-sweep-3 { animation: badgeSheen 8s cubic-bezier(0.65, 0, 0.35, 1) infinite; animation-delay: -4s; }
+      .badge-sweep-4 { animation: badgeSheen 8s cubic-bezier(0.65, 0, 0.35, 1) infinite; animation-delay: -2s; }
+
+      .bus-dot-1 { transform-origin: 0px 0px; animation: nodeLit 8s ease-in-out infinite; animation-delay: 0s; }
+      .bus-dot-2 { transform-origin: 0px 0px; animation: nodeLit 8s ease-in-out infinite; animation-delay: -6s; }
+      .bus-dot-3 { transform-origin: 0px 0px; animation: nodeLit 8s ease-in-out infinite; animation-delay: -4s; }
+      .bus-dot-4 { transform-origin: 0px 0px; animation: nodeLit 8s ease-in-out infinite; animation-delay: -2s; }
+
+      .bus-traveler {
+        animation: busBead 8s linear infinite;
+      }
+
+      /* 12. Bottom CTA Arrow Diagonal Nudge */
+      @keyframes arrowNudge {
+        0%, 100% { transform: translate3d(0px, 0px, 0); }
+        50%      { transform: translate3d(2.5px, -2.5px, 0); }
+      }
+      .cta-arrow {
+        animation: arrowNudge 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
       }
     </style>
 
-    <radialGradient id="wineStage" cx="38%" cy="38%" r="72%">
-      <stop offset="0%" stop-color="#99082B" />
+    <!-- Stage Gradients -->
+    <radialGradient id="wineStage" cx="38%" cy="38%" r="74%">
+      <stop offset="0%" stop-color="#9E092D" />
       <stop offset="52%" stop-color="#7F011F" />
-      <stop offset="100%" stop-color="#580116" />
+      <stop offset="100%" stop-color="#4D0113" />
     </radialGradient>
 
-    <linearGradient id="accentBlade" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7F011F" />
-      <stop offset="50%" stop-color="#F5EBD0" />
-      <stop offset="100%" stop-color="#7F011F" />
+    <radialGradient id="warmOrb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5EBD0" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#FF3B6B" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#7F011F" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="crimsonOrb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF4775" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#99082B" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#7F011F" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="radarWedge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5EBD0" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#F5EBD0" stop-opacity="0" />
     </linearGradient>
 
+    <linearGradient id="railBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7F011F" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#F5EBD0" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#7F011F" stop-opacity="0.45" />
+    </linearGradient>
+
+    <linearGradient id="sheenBand" x1="0%" y1="0%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="35%" stop-color="#F5EBD0" stop-opacity="0.32" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.92" />
+      <stop offset="65%" stop-color="#F5EBD0" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="pillBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Grids -->
     <pattern id="bpGrid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(245, 235, 208, 0.10)" stroke-width="1" />
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(245, 235, 208, 0.09)" stroke-width="1" />
+      <path d="M 42 0 L 44 0 L 44 2" fill="none" stroke="rgba(245, 235, 208, 0.22)" stroke-width="1" />
     </pattern>
 
     <pattern id="paperGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(127, 1, 31, 0.05)" stroke-width="1" />
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(127, 1, 31, 0.055)" stroke-width="1" />
     </pattern>
 
+    <!-- Clips -->
     <clipPath id="wineClip">
       <rect x="24" y="24" width="746" height="412" rx="18" />
     </clipPath>
@@ -64,76 +335,203 @@
     <clipPath id="paperClip">
       <rect x="794" y="24" width="462" height="412" rx="18" />
     </clipPath>
+
+    <clipPath id="sabariClip">
+      <path d="M99.9 257.68Q81.42 257.68 73.566 249.868Q65.712 242.056 64.956 223.912Q64.872 221.224 64.872 217.99Q64.872 214.756 65.03999999999999 211.522Q65.208 208.288 65.628 205.6H89.316Q88.98 211.732 88.896 217.696Q88.812 223.66 89.316 228.61599999999999Q89.736 232.732 92.298 234.958Q94.86 237.184 99.9 237.184Q104.856 237.184 107.166 234.958Q109.476 232.732 109.98 228.61599999999999Q110.316 225.76 110.44200000000001 222.946Q110.56800000000001 220.132 110.44200000000001 217.31799999999998Q110.316 214.504 109.98 211.648Q109.644 208.12 107.796 205.264Q105.94800000000001 202.408 101.916 201.4L88.14 197.872Q79.404 195.60399999999998 74.28 191.362Q69.156 187.12 66.846 180.82Q64.536 174.51999999999998 64.284 166.12Q64.2 162.42399999999998 64.2 159.52599999999998Q64.2 156.628 64.284 153.51999999999998Q64.788 141.50799999999998 68.358 134.11599999999999Q71.928 126.72399999999999 79.572 123.32199999999999Q87.21600000000001 119.91999999999999 99.9 119.91999999999999Q117.792 119.91999999999999 125.85600000000001 127.68999999999998Q133.92000000000002 135.45999999999998 134.676 153.51999999999998Q134.844 157.132 134.718 162.34Q134.59199999999998 167.548 134.34 172.0H110.148Q110.4 166.204 110.48400000000001 160.40800000000002Q110.56800000000001 154.612 110.316 148.81599999999997Q110.232 144.784 107.418 142.6Q104.60400000000001 140.416 99.9 140.416Q94.86 140.416 92.424 142.6Q89.988 144.784 89.48400000000001 148.81599999999997Q88.98 153.1 88.98 157.46800000000002Q88.98 161.836 89.48400000000001 166.12Q89.904 169.48 91.836 172.252Q93.768 175.024 98.05199999999999 176.03199999999998L109.98 178.88799999999998Q119.388 181.156 124.806 185.566Q130.224 189.976 132.618 196.486Q135.012 202.99599999999998 135.348 211.648Q135.43200000000002 213.57999999999998 135.43200000000002 215.68Q135.43200000000002 217.78 135.348 219.88Q135.264 221.98 135.18 223.912Q134.424 242.056 126.486 249.868Q118.548 257.68 99.9 257.68Z M137.08800000000002 256.0 155.73600000000002 121.6H195.38400000000001L214.03200000000004 256.0H188.16000000000003L185.30400000000003 227.944H165.81600000000003L162.96 256.0ZM168.168 205.768H182.95200000000003L179.92800000000003 176.03199999999998L177.91200000000003 143.776H173.20800000000003L171.192 176.03199999999998Z M220.20800000000003 256.0V121.6H251.28800000000004Q270.10400000000004 121.6 278.75600000000003 129.202Q287.408 136.80399999999997 287.408 154.36Q287.408 156.712 287.408 158.896Q287.408 161.07999999999998 287.24 163.264Q286.65200000000004 172.42000000000002 283.124 177.83800000000002Q279.596 183.256 272.12 185.776V189.808Q279.848 192.328 283.46000000000004 197.82999999999998Q287.072 203.332 287.408 212.824Q287.576 215.596 287.576 217.948Q287.576 220.3 287.408 223.24Q286.65200000000004 240.712 278.37800000000004 248.356Q270.10400000000004 256.0 251.28800000000004 256.0ZM245.40800000000002 233.824H251.28800000000004Q256.58000000000004 233.824 259.394 231.01Q262.208 228.196 262.208 222.904Q262.208 220.636 262.208 218.452Q262.208 216.268 262.208 214.0Q262.208 205.684 259.6460000000001 202.19799999999998Q257.08400000000006 198.712 251.28800000000004 198.712H245.40800000000002ZM245.40800000000002 176.536H251.28800000000004Q256.58000000000004 176.536 259.394 172.882Q262.208 169.228 262.208 162.59199999999998Q262.208 160.156 262.208 157.762Q262.208 155.368 262.208 153.016Q262.208 148.564 259.394 146.17000000000002Q256.58000000000004 143.776 251.28800000000004 143.776H245.40800000000002Z M291.1240000000001 256.0 309.77200000000005 121.6H349.4200000000001L368.0680000000001 256.0H342.1960000000001L339.3400000000001 227.944H319.8520000000001L316.9960000000001 256.0ZM322.20400000000006 205.768H336.98800000000006L333.96400000000006 176.03199999999998L331.9480000000001 143.776H327.2440000000001L325.22800000000007 176.03199999999998Z M374.2440000000001 256.0V121.6H406.66800000000006Q425.48400000000004 121.6 433.84200000000004 129.202Q442.20000000000005 136.80399999999997 442.78800000000007 154.36Q442.9560000000001 159.064 442.99800000000005 162.59199999999998Q443.0400000000001 166.12 442.99800000000005 169.648Q442.9560000000001 173.176 442.78800000000007 177.88Q442.45200000000006 188.8 439.134 195.772Q435.81600000000003 202.744 428.84400000000005 206.44L444.6360000000001 256.0H417.9240000000001L405.15600000000006 210.64H399.4440000000001V256.0ZM399.4440000000001 188.464H406.66800000000006Q411.96000000000004 188.464 414.648 186.028Q417.33600000000007 183.59199999999998 417.5880000000001 179.224Q417.84000000000003 175.108 417.92400000000004 170.614Q418.00800000000004 166.12 417.92400000000004 161.626Q417.84000000000003 157.132 417.5880000000001 153.016Q417.33600000000007 148.564 414.648 146.17000000000002Q411.96000000000004 143.776 406.66800000000006 143.776H399.4440000000001Z M450.5560000000001 256.0V121.6H475.7560000000001V256.0Z" />
+    </clipPath>
+
+    <clipPath id="shippedPillClip">
+      <rect x="0" y="0" width="194" height="34" rx="17" />
+    </clipPath>
+
+    <clipPath id="badgeClip">
+      <rect x="0" y="0" width="112" height="26" rx="13" />
+    </clipPath>
+
+    <clipPath id="availPillClip">
+      <rect x="0" y="0" width="406" height="38" rx="19" />
+    </clipPath>
   </defs>
 
   <!-- Outer Charcoal Shell -->
   <rect width="1280" height="460" rx="24" fill="#0E0E0E" />
-  <rect x="1" y="1" width="1278" height="458" rx="23" fill="none" stroke="rgba(245, 235, 208, 0.16)" stroke-width="1.5" />
+  <rect x="1" y="1" width="1278" height="458" rx="23" fill="none" stroke="rgba(245, 235, 208, 0.14)" stroke-width="1.5" />
 
-  <!-- ==================== LEFT: WINE-CRIMSON HERO STAGE ==================== -->
+  <!-- Animated Perimeter Energy Rail -->
+  <rect x="9" y="9" width="1262" height="442" rx="20" fill="none" stroke="rgba(245, 235, 208, 0.06)" stroke-width="1" />
+  <rect x="9" y="9" width="1262" height="442" rx="20" fill="none" stroke="url(#railBeamGrad)" stroke-width="2.2" stroke-linecap="round" pathLength="100" class="frame-beam" />
+  <rect x="9" y="9" width="1262" height="442" rx="20" fill="none" stroke="#F5EBD0" stroke-width="1.8" stroke-linecap="round" opacity="0.72" pathLength="100" class="frame-beam-trail" />
+
+  <!-- Subtle Data Bridge in Center Gutter (Left Hero -> Right Showcase) -->
+  <g fill="none">
+    <line x1="770" y1="230" x2="794" y2="230" stroke="rgba(245, 235, 208, 0.16)" stroke-width="1.5" />
+    <line x1="770" y1="230" x2="794" y2="230" stroke="#F5EBD0" stroke-width="2" stroke-linecap="round" pathLength="100" class="bridge-beam" />
+    <circle cx="782" cy="230" r="2.5" fill="#7F011F" stroke="#F5EBD0" stroke-width="1" />
+  </g>
+
+  <!-- ==================== LEFT: WINE-CRIMSON KINETIC STAGE ==================== -->
   <g clip-path="url(#wineClip)">
     <rect x="24" y="24" width="746" height="412" rx="18" fill="url(#wineStage)" />
+
+    <!-- Drifting Ambient Radial Orbs -->
+    <circle cx="578" cy="218" r="260" fill="url(#warmOrb)" class="ambient-orb-a" />
+    <circle cx="220" cy="180" r="210" fill="url(#crimsonOrb)" class="ambient-orb-b" />
+
+    <!-- Technical Coordinate Grid -->
     <rect x="24" y="24" width="746" height="412" fill="url(#bpGrid)" />
 
-    <!-- Blueprint Geometric Orbital Rings & Crosshairs -->
-    <g fill="none" stroke="rgba(245, 235, 208, 0.22)" stroke-width="1.2">
-      <circle cx="560" cy="230" r="145" class="bp-orbit" />
-      <circle cx="560" cy="230" r="215" stroke-opacity="0.45" />
-      <line x1="560" y1="24" x2="560" y2="436" stroke-opacity="0.28" />
-      <line x1="300" y1="230" x2="770" y2="230" stroke-opacity="0.28" />
-      <!-- Corner calibration brackets -->
-      <path d="M 46 66 L 46 46 L 66 46" stroke="rgba(245, 235, 208, 0.45)" stroke-width="1.5" />
-      <path d="M 46 394 L 46 414 L 66 414" stroke="rgba(245, 235, 208, 0.45)" stroke-width="1.5" />
+    <!-- Static Crosshair Axes -->
+    <g fill="none" stroke="rgba(245, 235, 208, 0.24)" stroke-width="1">
+      <line x1="584" y1="24" x2="584" y2="436" stroke-dasharray="3 5" />
+      <line x1="320" y1="216" x2="770" y2="216" stroke-dasharray="3 5" />
+    </g>
+
+    <!-- Multi-Ring Precision Orbital Radar centered at (584, 216) -->
+    <g transform="translate(584, 216)">
+      <!-- Concentric Sonar Ping Pulses -->
+      <circle cx="0" cy="0" r="42" fill="none" stroke="rgba(245, 235, 208, 0.55)" stroke-width="1.4" class="ping-a" />
+      <circle cx="0" cy="0" r="42" fill="none" stroke="rgba(245, 235, 208, 0.45)" stroke-width="1.2" class="ping-b" />
+
+      <!-- Radar Sweep Wedge -->
+      <g class="radar-sweep">
+        <path d="M 0 0 L 138 -38 A 143 143 0 0 1 138 38 Z" fill="url(#radarWedge)" />
+      </g>
+
+      <!-- Outer Orbit Ring + Degree Ticks + Orbiting Satellite Beacon -->
+      <g class="orbit-outer">
+        <circle cx="0" cy="0" r="182" fill="none" stroke="rgba(245, 235, 208, 0.26)" stroke-width="1.1" />
+        <g stroke="rgba(245, 235, 208, 0.55)" stroke-width="1.4">
+          <line x1="0" y1="-188" x2="0" y2="-176" />
+          <line x1="0" y1="176" x2="0" y2="188" />
+          <line x1="-188" y1="0" x2="-176" y2="0" />
+          <line x1="176" y1="0" x2="188" y2="0" />
+          <line x1="128.7" y1="-128.7" x2="133" y2="-133" />
+          <line x1="-128.7" y1="128.7" x2="-133" y2="133" />
+          <line x1="-128.7" y1="-128.7" x2="-133" y2="-133" />
+          <line x1="128.7" y1="128.7" x2="133" y2="133" />
+        </g>
+        <!-- Orbiting Satellite Node -->
+        <circle cx="182" cy="0" r="9" fill="rgba(245, 235, 208, 0.24)" />
+        <circle cx="182" cy="0" r="4" fill="#F5EBD0" />
+        <circle cx="-182" cy="0" r="2.8" fill="rgba(245, 235, 208, 0.72)" />
+      </g>
+
+      <!-- Middle Counter-Rotating Dashed Schematic Ring -->
+      <g class="orbit-mid">
+        <circle cx="0" cy="0" r="138" fill="none" stroke="rgba(245, 235, 208, 0.44)" stroke-width="1.4" stroke-dasharray="5 11" />
+        <circle cx="0" cy="-138" r="3" fill="#F5EBD0" opacity="0.85" />
+      </g>
+
+      <!-- Inner Segmented Arc Gauge -->
+      <g class="orbit-inner">
+        <circle cx="0" cy="0" r="94" fill="none" stroke="rgba(245, 235, 208, 0.65)" stroke-width="2" stroke-dasharray="72 40 20 40" stroke-linecap="round" />
+        <circle cx="94" cy="0" r="3.2" fill="#FFFFFF" />
+      </g>
+
+      <!-- Core Node -->
+      <circle cx="0" cy="0" r="14" fill="rgba(14, 14, 14, 0.35)" stroke="rgba(245, 235, 208, 0.45)" stroke-width="1" />
+      <path d="M 0 -6 L 6 0 L 0 6 L -6 0 Z" fill="#F5EBD0" />
+    </g>
+
+    <!-- Corner Calibration Brackets (Breathing Optical Viewfinder) -->
+    <g fill="none" stroke="rgba(245, 235, 208, 0.62)" stroke-width="1.6" stroke-linecap="square">
+      <path d="M 46 66 L 46 46 L 66 46" class="brk-tl" />
+      <path d="M 46 394 L 46 414 L 66 414" class="brk-bl" />
+      <path d="M 728 46 L 748 46 L 748 66" class="brk-tr" />
+      <path d="M 728 414 L 748 414 L 748 394" class="brk-br" />
     </g>
 
     <!-- Top Metadata Bar -->
-    <g transform="translate(64, 62)">
-      <circle cx="6" cy="5" r="4.5" fill="#F5EBD0" />
+    <g transform="translate(62, 58)">
+      <g transform="translate(6, 5)">
+        <circle cx="0" cy="0" r="4.5" fill="#F5EBD0" class="live-ring" opacity="0.45" />
+        <circle cx="0" cy="0" r="4.5" fill="#F5EBD0" class="live-core" />
+      </g>
       <text x="20" y="9" class="f-mono" font-size="12" font-weight="600" fill="#F5EBD0" letter-spacing="1.4">
         CHENNAI, IN · 13.0827° N · 80.2707° E
       </text>
     </g>
 
-    <g transform="translate(570, 48)">
-      <rect width="172" height="28" rx="14" fill="rgba(14, 14, 14, 0.38)" stroke="rgba(245, 235, 208, 0.28)" stroke-width="1" />
-      <text x="86" y="18.5" text-anchor="middle" class="f-mono" font-size="11.5" font-weight="600" fill="#F5EBD0" letter-spacing="0.8">
+    <g transform="translate(566, 46)">
+      <rect width="174" height="28" rx="14" fill="rgba(14, 14, 14, 0.44)" stroke="rgba(245, 235, 208, 0.34)" stroke-width="1" />
+      <text x="87" y="18.5" text-anchor="middle" class="f-mono" font-size="11.5" font-weight="600" fill="#F5EBD0" letter-spacing="0.8">
         B.E. CSE · 8.28 CGPA
       </text>
     </g>
 
-    <!-- Giant Display Title -->
-    <text x="62" y="132" class="f-mono" font-size="12.5" font-weight="600" fill="rgba(245, 235, 208, 0.85)" letter-spacing="1.6">
-      [00 // AI.DEV]
-    </text>
+    <!-- Giant Display Title: Authentic Big Shoulders Display 900 Vector Paths + Sheen -->
+    <g transform="translate(60, 108)">
+      <text x="2" y="0" class="f-mono" font-size="12.5" font-weight="600" fill="rgba(245, 235, 208, 0.88)" letter-spacing="1.6">
+        [00 // AI.DEV]
+      </text>
+      <rect x="130" y="-10" width="7" height="12" rx="1.5" fill="#F5EBD0" class="cursor-pulse" />
+    </g>
 
-    <text x="60" y="252" class="f-display" font-size="128" font-weight="900" fill="#F4F2EE" letter-spacing="-2">
-      SABARI
-    </text>
+    <!-- Drop Shadow -->
+    <path d="M99.9 257.68Q81.42 257.68 73.566 249.868Q65.712 242.056 64.956 223.912Q64.872 221.224 64.872 217.99Q64.872 214.756 65.03999999999999 211.522Q65.208 208.288 65.628 205.6H89.316Q88.98 211.732 88.896 217.696Q88.812 223.66 89.316 228.61599999999999Q89.736 232.732 92.298 234.958Q94.86 237.184 99.9 237.184Q104.856 237.184 107.166 234.958Q109.476 232.732 109.98 228.61599999999999Q110.316 225.76 110.44200000000001 222.946Q110.56800000000001 220.132 110.44200000000001 217.31799999999998Q110.316 214.504 109.98 211.648Q109.644 208.12 107.796 205.264Q105.94800000000001 202.408 101.916 201.4L88.14 197.872Q79.404 195.60399999999998 74.28 191.362Q69.156 187.12 66.846 180.82Q64.536 174.51999999999998 64.284 166.12Q64.2 162.42399999999998 64.2 159.52599999999998Q64.2 156.628 64.284 153.51999999999998Q64.788 141.50799999999998 68.358 134.11599999999999Q71.928 126.72399999999999 79.572 123.32199999999999Q87.21600000000001 119.91999999999999 99.9 119.91999999999999Q117.792 119.91999999999999 125.85600000000001 127.68999999999998Q133.92000000000002 135.45999999999998 134.676 153.51999999999998Q134.844 157.132 134.718 162.34Q134.59199999999998 167.548 134.34 172.0H110.148Q110.4 166.204 110.48400000000001 160.40800000000002Q110.56800000000001 154.612 110.316 148.81599999999997Q110.232 144.784 107.418 142.6Q104.60400000000001 140.416 99.9 140.416Q94.86 140.416 92.424 142.6Q89.988 144.784 89.48400000000001 148.81599999999997Q88.98 153.1 88.98 157.46800000000002Q88.98 161.836 89.48400000000001 166.12Q89.904 169.48 91.836 172.252Q93.768 175.024 98.05199999999999 176.03199999999998L109.98 178.88799999999998Q119.388 181.156 124.806 185.566Q130.224 189.976 132.618 196.486Q135.012 202.99599999999998 135.348 211.648Q135.43200000000002 213.57999999999998 135.43200000000002 215.68Q135.43200000000002 217.78 135.348 219.88Q135.264 221.98 135.18 223.912Q134.424 242.056 126.486 249.868Q118.548 257.68 99.9 257.68Z M137.08800000000002 256.0 155.73600000000002 121.6H195.38400000000001L214.03200000000004 256.0H188.16000000000003L185.30400000000003 227.944H165.81600000000003L162.96 256.0ZM168.168 205.768H182.95200000000003L179.92800000000003 176.03199999999998L177.91200000000003 143.776H173.20800000000003L171.192 176.03199999999998Z M220.20800000000003 256.0V121.6H251.28800000000004Q270.10400000000004 121.6 278.75600000000003 129.202Q287.408 136.80399999999997 287.408 154.36Q287.408 156.712 287.408 158.896Q287.408 161.07999999999998 287.24 163.264Q286.65200000000004 172.42000000000002 283.124 177.83800000000002Q279.596 183.256 272.12 185.776V189.808Q279.848 192.328 283.46000000000004 197.82999999999998Q287.072 203.332 287.408 212.824Q287.576 215.596 287.576 217.948Q287.576 220.3 287.408 223.24Q286.65200000000004 240.712 278.37800000000004 248.356Q270.10400000000004 256.0 251.28800000000004 256.0ZM245.40800000000002 233.824H251.28800000000004Q256.58000000000004 233.824 259.394 231.01Q262.208 228.196 262.208 222.904Q262.208 220.636 262.208 218.452Q262.208 216.268 262.208 214.0Q262.208 205.684 259.6460000000001 202.19799999999998Q257.08400000000006 198.712 251.28800000000004 198.712H245.40800000000002ZM245.40800000000002 176.536H251.28800000000004Q256.58000000000004 176.536 259.394 172.882Q262.208 169.228 262.208 162.59199999999998Q262.208 160.156 262.208 157.762Q262.208 155.368 262.208 153.016Q262.208 148.564 259.394 146.17000000000002Q256.58000000000004 143.776 251.28800000000004 143.776H245.40800000000002Z M291.1240000000001 256.0 309.77200000000005 121.6H349.4200000000001L368.0680000000001 256.0H342.1960000000001L339.3400000000001 227.944H319.8520000000001L316.9960000000001 256.0ZM322.20400000000006 205.768H336.98800000000006L333.96400000000006 176.03199999999998L331.9480000000001 143.776H327.2440000000001L325.22800000000007 176.03199999999998Z M374.2440000000001 256.0V121.6H406.66800000000006Q425.48400000000004 121.6 433.84200000000004 129.202Q442.20000000000005 136.80399999999997 442.78800000000007 154.36Q442.9560000000001 159.064 442.99800000000005 162.59199999999998Q443.0400000000001 166.12 442.99800000000005 169.648Q442.9560000000001 173.176 442.78800000000007 177.88Q442.45200000000006 188.8 439.134 195.772Q435.81600000000003 202.744 428.84400000000005 206.44L444.6360000000001 256.0H417.9240000000001L405.15600000000006 210.64H399.4440000000001V256.0ZM399.4440000000001 188.464H406.66800000000006Q411.96000000000004 188.464 414.648 186.028Q417.33600000000007 183.59199999999998 417.5880000000001 179.224Q417.84000000000003 175.108 417.92400000000004 170.614Q418.00800000000004 166.12 417.92400000000004 161.626Q417.84000000000003 157.132 417.5880000000001 153.016Q417.33600000000007 148.564 414.648 146.17000000000002Q411.96000000000004 143.776 406.66800000000006 143.776H399.4440000000001Z M450.5560000000001 256.0V121.6H475.7560000000001V256.0Z" transform="translate(0, 8)" fill="rgba(20, 0, 6, 0.38)" />
+    <!-- Crisp Paper Ink Base -->
+    <path d="M99.9 257.68Q81.42 257.68 73.566 249.868Q65.712 242.056 64.956 223.912Q64.872 221.224 64.872 217.99Q64.872 214.756 65.03999999999999 211.522Q65.208 208.288 65.628 205.6H89.316Q88.98 211.732 88.896 217.696Q88.812 223.66 89.316 228.61599999999999Q89.736 232.732 92.298 234.958Q94.86 237.184 99.9 237.184Q104.856 237.184 107.166 234.958Q109.476 232.732 109.98 228.61599999999999Q110.316 225.76 110.44200000000001 222.946Q110.56800000000001 220.132 110.44200000000001 217.31799999999998Q110.316 214.504 109.98 211.648Q109.644 208.12 107.796 205.264Q105.94800000000001 202.408 101.916 201.4L88.14 197.872Q79.404 195.60399999999998 74.28 191.362Q69.156 187.12 66.846 180.82Q64.536 174.51999999999998 64.284 166.12Q64.2 162.42399999999998 64.2 159.52599999999998Q64.2 156.628 64.284 153.51999999999998Q64.788 141.50799999999998 68.358 134.11599999999999Q71.928 126.72399999999999 79.572 123.32199999999999Q87.21600000000001 119.91999999999999 99.9 119.91999999999999Q117.792 119.91999999999999 125.85600000000001 127.68999999999998Q133.92000000000002 135.45999999999998 134.676 153.51999999999998Q134.844 157.132 134.718 162.34Q134.59199999999998 167.548 134.34 172.0H110.148Q110.4 166.204 110.48400000000001 160.40800000000002Q110.56800000000001 154.612 110.316 148.81599999999997Q110.232 144.784 107.418 142.6Q104.60400000000001 140.416 99.9 140.416Q94.86 140.416 92.424 142.6Q89.988 144.784 89.48400000000001 148.81599999999997Q88.98 153.1 88.98 157.46800000000002Q88.98 161.836 89.48400000000001 166.12Q89.904 169.48 91.836 172.252Q93.768 175.024 98.05199999999999 176.03199999999998L109.98 178.88799999999998Q119.388 181.156 124.806 185.566Q130.224 189.976 132.618 196.486Q135.012 202.99599999999998 135.348 211.648Q135.43200000000002 213.57999999999998 135.43200000000002 215.68Q135.43200000000002 217.78 135.348 219.88Q135.264 221.98 135.18 223.912Q134.424 242.056 126.486 249.868Q118.548 257.68 99.9 257.68Z M137.08800000000002 256.0 155.73600000000002 121.6H195.38400000000001L214.03200000000004 256.0H188.16000000000003L185.30400000000003 227.944H165.81600000000003L162.96 256.0ZM168.168 205.768H182.95200000000003L179.92800000000003 176.03199999999998L177.91200000000003 143.776H173.20800000000003L171.192 176.03199999999998Z M220.20800000000003 256.0V121.6H251.28800000000004Q270.10400000000004 121.6 278.75600000000003 129.202Q287.408 136.80399999999997 287.408 154.36Q287.408 156.712 287.408 158.896Q287.408 161.07999999999998 287.24 163.264Q286.65200000000004 172.42000000000002 283.124 177.83800000000002Q279.596 183.256 272.12 185.776V189.808Q279.848 192.328 283.46000000000004 197.82999999999998Q287.072 203.332 287.408 212.824Q287.576 215.596 287.576 217.948Q287.576 220.3 287.408 223.24Q286.65200000000004 240.712 278.37800000000004 248.356Q270.10400000000004 256.0 251.28800000000004 256.0ZM245.40800000000002 233.824H251.28800000000004Q256.58000000000004 233.824 259.394 231.01Q262.208 228.196 262.208 222.904Q262.208 220.636 262.208 218.452Q262.208 216.268 262.208 214.0Q262.208 205.684 259.6460000000001 202.19799999999998Q257.08400000000006 198.712 251.28800000000004 198.712H245.40800000000002ZM245.40800000000002 176.536H251.28800000000004Q256.58000000000004 176.536 259.394 172.882Q262.208 169.228 262.208 162.59199999999998Q262.208 160.156 262.208 157.762Q262.208 155.368 262.208 153.016Q262.208 148.564 259.394 146.17000000000002Q256.58000000000004 143.776 251.28800000000004 143.776H245.40800000000002Z M291.1240000000001 256.0 309.77200000000005 121.6H349.4200000000001L368.0680000000001 256.0H342.1960000000001L339.3400000000001 227.944H319.8520000000001L316.9960000000001 256.0ZM322.20400000000006 205.768H336.98800000000006L333.96400000000006 176.03199999999998L331.9480000000001 143.776H327.2440000000001L325.22800000000007 176.03199999999998Z M374.2440000000001 256.0V121.6H406.66800000000006Q425.48400000000004 121.6 433.84200000000004 129.202Q442.20000000000005 136.80399999999997 442.78800000000007 154.36Q442.9560000000001 159.064 442.99800000000005 162.59199999999998Q443.0400000000001 166.12 442.99800000000005 169.648Q442.9560000000001 173.176 442.78800000000007 177.88Q442.45200000000006 188.8 439.134 195.772Q435.81600000000003 202.744 428.84400000000005 206.44L444.6360000000001 256.0H417.9240000000001L405.15600000000006 210.64H399.4440000000001V256.0ZM399.4440000000001 188.464H406.66800000000006Q411.96000000000004 188.464 414.648 186.028Q417.33600000000007 183.59199999999998 417.5880000000001 179.224Q417.84000000000003 175.108 417.92400000000004 170.614Q418.00800000000004 166.12 417.92400000000004 161.626Q417.84000000000003 157.132 417.5880000000001 153.016Q417.33600000000007 148.564 414.648 146.17000000000002Q411.96000000000004 143.776 406.66800000000006 143.776H399.4440000000001Z M450.5560000000001 256.0V121.6H475.7560000000001V256.0Z" fill="#F4F2EE" />
+    <!-- Animated Specular Light Sheen clipped to SABARI -->
+    <g clip-path="url(#sabariClip)">
+      <g class="sabari-sheen">
+        <rect x="0" y="100" width="160" height="180" fill="url(#sheenBand)" transform="skewX(-18)" />
+      </g>
+    </g>
 
-    <text x="64" y="282" class="f-mono" font-size="12.5" font-weight="600" fill="rgba(245, 235, 208, 0.85)" letter-spacing="1.6">
-      &lt;/ENGINEER&gt;
-    </text>
+    <!-- Closing Tag + Mini Telemetry Signal Bars -->
+    <g transform="translate(62, 282)">
+      <text x="0" y="0" class="f-mono" font-size="12.5" font-weight="600" fill="rgba(245, 235, 208, 0.88)" letter-spacing="1.6">
+        &lt;/ENGINEER&gt;
+      </text>
+      <g transform="translate(108, -10)" fill="#F5EBD0">
+        <rect x="0" y="0" width="2.5" height="10" rx="1" class="eq-1" />
+        <rect x="5.5" y="0" width="2.5" height="10" rx="1" class="eq-2" />
+        <rect x="11" y="0" width="2.5" height="10" rx="1" class="eq-3" />
+      </g>
+    </g>
 
     <!-- Role & Focus -->
-    <text x="64" y="328" class="f-sans" font-size="20" font-weight="700" fill="#FFFFFF" letter-spacing="-0.2">
+    <text x="62" y="326" class="f-sans" font-size="20.5" font-weight="700" fill="#FFFFFF" letter-spacing="-0.2">
       AI Developer &amp; Software Engineer
     </text>
-    <text x="64" y="354" class="f-sans" font-size="14" font-weight="500" fill="#F5EBD0" opacity="0.92">
+    <text x="62" y="352" class="f-sans" font-size="14" font-weight="500" fill="#F5EBD0" opacity="0.92">
       Agentic AI · Dual-Vector RAG · Machine Learning · Voice Systems
     </text>
 
     <!-- Bottom Stack Pills -->
-    <g transform="translate(64, 378)">
-      <rect width="208" height="34" rx="17" fill="rgba(14, 14, 14, 0.45)" stroke="rgba(245, 235, 208, 0.32)" stroke-width="1" />
+    <g transform="translate(62, 376)">
+      <rect width="208" height="34" rx="17" fill="rgba(14, 14, 14, 0.46)" stroke="rgba(245, 235, 208, 0.34)" stroke-width="1" />
       <text x="104" y="21.5" text-anchor="middle" class="f-mono" font-size="11.5" font-weight="600" fill="#F5EBD0" letter-spacing="0.8">
         ASTRO · GSAP · LENIS
       </text>
 
-      <g transform="translate(222, 0)">
+      <g transform="translate(220, 0)">
         <rect width="194" height="34" rx="17" fill="#F5EBD0" />
+        <g clip-path="url(#shippedPillClip)">
+          <g class="pill-sheen">
+            <rect x="0" y="-4" width="66" height="44" fill="url(#pillBand)" transform="skewX(-20)" />
+          </g>
+        </g>
         <text x="97" y="21.5" text-anchor="middle" class="f-mono" font-size="11.5" font-weight="700" fill="#0E0E0E" letter-spacing="0.8">
           4 SHIPPED AI SYSTEMS
         </text>
+      </g>
+    </g>
+
+    <!-- Mini 5-Stage Blueprint Circuit (Process.astro signature motif) -->
+    <g transform="translate(508, 360)">
+      <rect width="232" height="50" rx="12" fill="rgba(14, 14, 14, 0.48)" stroke="rgba(245, 235, 208, 0.26)" stroke-width="1" />
+      <text x="14" y="16" class="f-mono" font-size="9.5" font-weight="600" fill="rgba(245, 235, 208, 0.78)" letter-spacing="1.0">
+        PIPELINE // 01 -&gt; 05
+      </text>
+      <path d="M 16 36 L 44 36 L 68 24 L 96 24 L 118 37 L 146 37 L 168 24 L 194 24 L 216 36" fill="none" stroke="rgba(245, 235, 208, 0.24)" stroke-width="1.5" stroke-dasharray="3 3" />
+      <path d="M 16 36 L 44 36 L 68 24 L 96 24 L 118 37 L 146 37 L 168 24 L 194 24 L 216 36" fill="none" stroke="#F5EBD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="bp-comet" />
+      <g fill="#7F011F" stroke="#F5EBD0" stroke-width="1.4">
+        <circle cx="16" cy="36" r="3.2" />
+        <circle cx="68" cy="24" r="3.2" />
+        <circle cx="118" cy="37" r="3.2" />
+        <circle cx="168" cy="24" r="3.2" />
+        <circle cx="216" cy="36" r="3.5" fill="#F5EBD0" />
       </g>
     </g>
   </g>
@@ -148,12 +546,18 @@
       PORTFOLIO // 2026
     </text>
     <g transform="translate(1098, 43)">
-      <circle cx="8" cy="10" r="4.5" fill="#15803D" class="live-dot" />
+      <g transform="translate(8, 10)">
+        <circle cx="0" cy="0" r="4.5" fill="#15803D" class="live-ring" />
+        <circle cx="0" cy="0" r="4.5" fill="#15803D" class="live-core" />
+      </g>
       <text x="20" y="14" class="f-mono" font-size="11.5" font-weight="700" fill="#15803D" letter-spacing="0.8">
         LIVE ON VERCEL
       </text>
     </g>
+
+    <!-- Animated Header Divider -->
     <line x1="822" y1="74" x2="1228" y2="74" stroke="rgba(14, 14, 14, 0.14)" stroke-width="1" />
+    <line x1="822" y1="74" x2="1228" y2="74" stroke="#7F011F" stroke-width="1.8" stroke-linecap="round" pathLength="100" class="header-sweep" />
 
     <!-- Intro Title -->
     <text x="822" y="106" class="f-sans" font-size="24" font-weight="800" fill="#0E0E0E" letter-spacing="-0.4">
@@ -163,54 +567,113 @@
       Engineering clarity from prompt to production.
     </text>
 
-    <!-- 4 Selected Project Rows (matching Projects.astro theme colors) -->
+    <!-- Left Vertical Blueprint Bus connecting 01 -> 04 -->
+    <g transform="translate(809, 172)">
+      <line x1="0" y1="0" x2="0" y2="168" stroke="rgba(127, 1, 31, 0.18)" stroke-width="1.5" stroke-dasharray="3 4" />
+      <g transform="translate(0, 0)"><circle cx="0" cy="0" r="3" fill="#7F011F" class="bus-dot-1" /></g>
+      <g transform="translate(0, 56)"><circle cx="0" cy="0" r="3" fill="#7F011F" class="bus-dot-2" /></g>
+      <g transform="translate(0, 112)"><circle cx="0" cy="0" r="3" fill="#7F011F" class="bus-dot-3" /></g>
+      <g transform="translate(0, 168)"><circle cx="0" cy="0" r="3" fill="#7F011F" class="bus-dot-4" /></g>
+      <!-- Traveling Signal Bead -->
+      <circle cx="0" cy="0" r="5" fill="rgba(127, 1, 31, 0.22)" class="bus-traveler" />
+      <circle cx="0" cy="0" r="2.6" fill="#7F011F" class="bus-traveler" />
+    </g>
+
+    <!-- 4 Choreographed Project Rows (8s sequential spotlight wave) -->
     <!-- 01: Light Card -->
     <g transform="translate(822, 148)">
-      <rect width="406" height="48" rx="10" fill="#FFFFFF" stroke="rgba(14, 14, 14, 0.14)" stroke-width="1" />
-      <text x="14" y="29" class="f-mono" font-size="11.5" font-weight="700" fill="#7F011F">01</text>
-      <text x="44" y="29" class="f-sans" font-size="14" font-weight="700" fill="#0E0E0E">Agentic Code Fixer</text>
-      <rect x="282" y="11" width="112" height="26" rx="13" fill="rgba(127, 1, 31, 0.08)" stroke="rgba(127, 1, 31, 0.25)" stroke-width="1" />
-      <text x="338" y="28" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#7F011F">40+ TESTS</text>
+      <g class="proj-row-1">
+        <rect width="406" height="48" rx="10" fill="#FFFFFF" stroke="rgba(14, 14, 14, 0.14)" stroke-width="1" />
+        <rect x="0.5" y="10" width="3" height="28" rx="1.5" fill="#7F011F" class="bar-1" />
+        <text x="16" y="29" class="f-mono" font-size="11.5" font-weight="700" fill="#7F011F">01</text>
+        <text x="46" y="29" class="f-sans" font-size="14" font-weight="700" fill="#0E0E0E">Agentic Code Fixer</text>
+        <g transform="translate(282, 11)">
+          <rect width="112" height="26" rx="13" fill="rgba(127, 1, 31, 0.08)" stroke="rgba(127, 1, 31, 0.26)" stroke-width="1" />
+          <g clip-path="url(#badgeClip)">
+            <g class="badge-sweep-1">
+              <rect x="0" y="-2" width="36" height="30" fill="url(#pillBand)" transform="skewX(-20)" />
+            </g>
+          </g>
+          <text x="56" y="17" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#7F011F">40+ TESTS</text>
+        </g>
+      </g>
     </g>
 
     <!-- 02: Dark Card -->
     <g transform="translate(822, 204)">
-      <rect width="406" height="48" rx="10" fill="#0E0E0E" />
-      <text x="14" y="29" class="f-mono" font-size="11.5" font-weight="700" fill="#F5EBD0">02</text>
-      <text x="44" y="29" class="f-sans" font-size="14" font-weight="700" fill="#F4F2EE">MLForge</text>
-      <rect x="282" y="11" width="112" height="26" rx="13" fill="rgba(245, 235, 208, 0.14)" stroke="rgba(245, 235, 208, 0.28)" stroke-width="1" />
-      <text x="338" y="28" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F5EBD0">4-MODEL ML</text>
+      <g class="proj-row-2">
+        <rect width="406" height="48" rx="10" fill="#0E0E0E" />
+        <rect x="0.5" y="10" width="3" height="28" rx="1.5" fill="#F5EBD0" class="bar-2" />
+        <text x="16" y="29" class="f-mono" font-size="11.5" font-weight="700" fill="#F5EBD0">02</text>
+        <text x="46" y="29" class="f-sans" font-size="14" font-weight="700" fill="#F4F2EE">MLForge</text>
+        <g transform="translate(282, 11)">
+          <rect width="112" height="26" rx="13" fill="rgba(245, 235, 208, 0.14)" stroke="rgba(245, 235, 208, 0.28)" stroke-width="1" />
+          <g clip-path="url(#badgeClip)">
+            <g class="badge-sweep-2">
+              <rect x="0" y="-2" width="36" height="30" fill="url(#pillBand)" transform="skewX(-20)" />
+            </g>
+          </g>
+          <text x="56" y="17" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#F5EBD0">4-MODEL ML</text>
+        </g>
+      </g>
     </g>
 
     <!-- 03: Warm Card -->
     <g transform="translate(822, 260)">
-      <rect width="406" height="48" rx="10" fill="#F5EBD0" stroke="rgba(127, 1, 31, 0.20)" stroke-width="1" />
-      <text x="14" y="29" class="f-mono" font-size="11.5" font-weight="700" fill="#7F011F">03</text>
-      <text x="44" y="29" class="f-sans" font-size="14" font-weight="700" fill="#0E0E0E">SchoolGPT</text>
-      <rect x="282" y="11" width="112" height="26" rx="13" fill="#7F011F" />
-      <text x="338" y="28" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#FFFFFF">DUAL RAG</text>
+      <g class="proj-row-3">
+        <rect width="406" height="48" rx="10" fill="#F5EBD0" stroke="rgba(127, 1, 31, 0.20)" stroke-width="1" />
+        <rect x="0.5" y="10" width="3" height="28" rx="1.5" fill="#7F011F" class="bar-3" />
+        <text x="16" y="29" class="f-mono" font-size="11.5" font-weight="700" fill="#7F011F">03</text>
+        <text x="46" y="29" class="f-sans" font-size="14" font-weight="700" fill="#0E0E0E">SchoolGPT</text>
+        <g transform="translate(282, 11)">
+          <rect width="112" height="26" rx="13" fill="#7F011F" />
+          <g clip-path="url(#badgeClip)">
+            <g class="badge-sweep-3">
+              <rect x="0" y="-2" width="36" height="30" fill="url(#pillBand)" transform="skewX(-20)" />
+            </g>
+          </g>
+          <text x="56" y="17" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#FFFFFF">DUAL RAG</text>
+        </g>
+      </g>
     </g>
 
     <!-- 04: Charcoal Card -->
     <g transform="translate(822, 316)">
-      <rect width="406" height="48" rx="10" fill="#171514" />
-      <text x="14" y="29" class="f-mono" font-size="11.5" font-weight="700" fill="#F5EBD0">04</text>
-      <text x="44" y="29" class="f-sans" font-size="14" font-weight="700" fill="#F4F2EE">SHADOW</text>
-      <rect x="282" y="11" width="112" height="26" rx="13" fill="#F5EBD0" />
-      <text x="338" y="28" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#0E0E0E">-45% LATENCY</text>
+      <g class="proj-row-4">
+        <rect width="406" height="48" rx="10" fill="#171514" />
+        <rect x="0.5" y="10" width="3" height="28" rx="1.5" fill="#F5EBD0" class="bar-4" />
+        <text x="16" y="29" class="f-mono" font-size="11.5" font-weight="700" fill="#F5EBD0">04</text>
+        <text x="46" y="29" class="f-sans" font-size="14" font-weight="700" fill="#F4F2EE">SHADOW</text>
+        <g transform="translate(282, 11)">
+          <rect width="112" height="26" rx="13" fill="#F5EBD0" />
+          <g clip-path="url(#badgeClip)">
+            <g class="badge-sweep-4">
+              <rect x="0" y="-2" width="36" height="30" fill="url(#pillBand)" transform="skewX(-20)" />
+            </g>
+          </g>
+          <text x="56" y="17" text-anchor="middle" class="f-mono" font-size="10.5" font-weight="700" fill="#0E0E0E">-45% LATENCY</text>
+        </g>
+      </g>
     </g>
 
     <!-- Bottom Availability Pill -->
     <g transform="translate(822, 378)">
       <rect width="406" height="38" rx="19" fill="#FFFFFF" stroke="rgba(14, 14, 14, 0.16)" stroke-width="1" />
-      <circle cx="22" cy="19" r="5" fill="#15803D" />
-      <text x="36" y="23.5" class="f-sans" font-size="12.5" font-weight="700" fill="#0E0E0E">
+      <g clip-path="url(#availPillClip)">
+        <g class="avail-sheen">
+          <rect x="0" y="-4" width="90" height="46" fill="url(#pillBand)" transform="skewX(-20)" />
+        </g>
+      </g>
+      <g transform="translate(22, 19)">
+        <circle cx="0" cy="0" r="5" fill="#15803D" class="live-ring" />
+        <circle cx="0" cy="0" r="5" fill="#15803D" class="live-core" />
+      </g>
+      <text x="38" y="23.5" class="f-sans" font-size="12.5" font-weight="700" fill="#0E0E0E">
         Open to SWE &amp; AI Internships
       </text>
-      <text x="382" y="24" text-anchor="middle" class="f-mono" font-size="14" font-weight="700" fill="#7F011F">↗</text>
+      <g transform="translate(382, 24)">
+        <text x="0" y="0" text-anchor="middle" class="f-mono cta-arrow" font-size="14" font-weight="700" fill="#7F011F">↗</text>
+      </g>
     </g>
   </g>
-
-  <!-- Subtle Animated Blueprint Signal Trace on Bottom Edge -->
-  <path d="M 36 458 L 1244 458" stroke="url(#accentBlade)" stroke-width="2" stroke-linecap="round" class="bp-trace" opacity="0.85" />
 </svg>
