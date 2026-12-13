@@ -1,7 +1,7 @@
 <div align="center">
 
   <a href="https://portfolio-one-olive-b0kpafeagv.vercel.app">
-    <img src="assets/banner.svg" alt="SABARI — Sabarish E Portfolio Banner" width="100%" />
+    <img src="assets/banner.svg?v=2" alt="SABARI — Sabarish E Portfolio Banner" width="100%" />
   </a>
 
   <br /><br />
